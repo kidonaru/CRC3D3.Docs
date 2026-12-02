@@ -74,7 +74,7 @@ export const plugins: readonly PluginEntry[] = [
     shot: {
       off: '/home/post-effects-off.webp',
       on: '/home/post-effects-on.webp',
-      alt: '観覧車のある大通り。オンでは遠景が空色にかすみ、明るい部分がほのかに光って、全体が柔らかい色調になる',
+      alt: '観覧車の脇を延びる大通り。オンでは道の先が空色にかすみ、明るい部分がほのかに光って、全体が柔らかい色調になる',
     },
   },
 ]
