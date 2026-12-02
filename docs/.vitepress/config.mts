@@ -17,6 +17,11 @@ export default defineConfig({
   description: 'カスタムロマンスシティ3D3（CRC 3D 3）向け BepInEx プラグインの導入と使い方',
   base,
   cleanUrls: true,
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap' }],
+  ],
   lastUpdated: true,
   themeConfig: {
     nav: [
