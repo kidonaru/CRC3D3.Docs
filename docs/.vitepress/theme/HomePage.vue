@@ -31,6 +31,8 @@ const steps: SetupStep[] = [
   },
 ]
 
+const officialSite = 'https://crc3d3.jp/index.html'
+
 const author = {
   handle: '@kidonaru',
   link: 'https://twitter.com/kidonaru',
@@ -61,7 +63,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
           </a>
         </div>
         <p class="lead">
-          カスタムロマンスシティ3D3 向けの、BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
+          <a class="text-link" :href="officialSite" target="_blank" rel="noopener">カスタムロマンスシティ3D3</a> 向けの、BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
         </p>
         <a class="setup-link" href="#setup">導入の手順へ</a>
 
