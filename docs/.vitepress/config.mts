@@ -13,6 +13,11 @@ export default defineConfig({
   base,
   cleanUrls: true,
   lastUpdated: true,
+  // '/favicon.ico' とは書かない。head の href には base が付かず、GitHub Pages のサブパスで 404 になる
+  head: [
+    ['link', { rel: 'icon', href: `${base}favicon.ico`, sizes: 'any' }],
+    ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
+  ],
   themeConfig: {
     nav: [
       { text: 'はじめに', link: '/guide/bepinex' },
