@@ -23,15 +23,16 @@ COM3D2 / COM3D2.5 向けの [COM3D2.MToonMaid.Plugin](https://github.com/kidonar
 ├── config\
 │   ├── MToonMaid.xml                  ← 全体の設定（初回起動時に作られる）
 │   └── MToonMaid\
-│       ├── <キャラの guid>.xml        ← キャラごとの設定
-│       ├── Presets\
-│       │   └── デフォルト.xml         ← 同梱のプリセット
-│       └── EyePresets\
-│           ├── デフォルト.xml         ← 同梱の瞳のプリセット
-│           └── サンプル.xml
+│       └── <キャラの guid>.xml        ← キャラごとの設定
 └── plugins\
     └── CRC3D3.MToonMaid.Plugin\
-        └── CRC3D3.MToonMaid.Plugin.dll   ← 本体（シェーダーも含む）
+        ├── CRC3D3.MToonMaid.Plugin.dll   ← 本体（シェーダーも含む）
+        └── MToonMaid\
+            ├── Presets\
+            │   └── デフォルト.xml     ← 同梱のプリセット
+            └── EyePresets\
+                ├── デフォルト.xml     ← 同梱の瞳のプリセット
+                └── サンプル.xml
 ```
 
 ::: warning 同梱プリセットの上書きに注意
@@ -301,7 +302,7 @@ CRC の瞳は左右別のパーツで、それぞれ複数のレイヤーに色�
 
 ※ 瞳の色は、キャラの瞳に `虹彩` のレイヤーがあるときだけ入ります。適用したときに瞳の色を変えるのは、そのプリセットで「瞳の色を変更する」が ON のときだけです。
 
-COM3D2 版のプリセット（`Presets\`・`EyePresets\` の XML）は、`BepInEx\config\MToonMaid\` の同名のフォルダに置けばそのまま読めます。
+COM3D2 版のプリセット（`Presets\`・`EyePresets\` の XML）は、`BepInEx\plugins\CRC3D3.MToonMaid.Plugin\MToonMaid\` の同名のフォルダに置けばそのまま読めます。
 
 ## 設定ファイル
 
@@ -326,7 +327,7 @@ COM3D2 版のプリセット（`Presets\`・`EyePresets\` の XML）は、`BepIn
 
 ## 削除
 
-`BepInEx\plugins\CRC3D3.MToonMaid.Plugin\` を消します。設定とプリセットも消すときは、`BepInEx\config\MToonMaid.xml` と `BepInEx\config\MToonMaid\` を消します。
+`BepInEx\plugins\CRC3D3.MToonMaid.Plugin\` を消します。保存したプリセットもこのフォルダにあるので、残すときは先に `MToonMaid\` を退避してください。設定も消すときは、`BepInEx\config\MToonMaid.xml` と `BepInEx\config\MToonMaid\` を消します。
 
 ## ライセンス
 
