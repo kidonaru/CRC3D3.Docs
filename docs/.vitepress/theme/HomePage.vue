@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { plugins } from '../plugins'
+import { plugins, type PluginEntry } from '../plugins'
+import CompareShot from './CompareShot.vue'
 
 type SetupStep = {
   title: string
@@ -29,6 +30,19 @@ const steps: SetupStep[] = [
     link: '/guide/troubleshooting',
   },
 ]
+
+const nameOf = (plugin: PluginEntry) => plugin.nameParts.join('')
+
+// plugins の順をそのまま使う案は採らない。あちらはナビゲーションの順で、オフとオンの違いが画像で伝わりやすい順と合わない
+const homeOrder = ['PostEffects', 'FieldTweaks', 'FirstPerson', 'AdvWindowCustom', 'MToonMaid']
+
+// 順に無いプラグインを除く案は採らない。一覧に足したプラグインがトップページから黙って消える
+const rank = (plugin: PluginEntry) => {
+  const i = homeOrder.indexOf(nameOf(plugin))
+  return i === -1 ? homeOrder.length : i
+}
+
+const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 </script>
 
 <template>
@@ -40,29 +54,34 @@ const steps: SetupStep[] = [
           <span class="title-line">見た目と視点を変える。</span>
         </h1>
         <p class="lead">
-          BepInEx 5 で動く {{ plugins.length }} つのプラグインです。ゲーム中に Alt とキーを押すと、それぞれの設定ウィンドウが開きます。
+          BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
         </p>
+        <a class="setup-link" href="#setup">導入の手順へ</a>
 
-        <div class="keys">
-          <div class="alt" aria-hidden="true">
-            <span class="keycap keycap-mod">Alt</span>
-            <span class="plus">+</span>
-          </div>
-          <ul class="plugin-list" aria-label="プラグイン">
-            <li v-for="(plugin, i) in plugins" :key="plugin.key">
-              <a class="plugin-link" :href="withBase(plugin.link)">
-                <span class="keycap" :style="{ '--tap-order': i + 1 }" aria-hidden="true">{{ plugin.key }}</span>
-                <span class="plugin-name"><span v-for="part in plugin.nameParts" :key="part" class="plugin-name-part">{{ part }}</span></span>
-                <span class="visually-hidden">開閉キー Alt+{{ plugin.key }}</span>
-                <span class="plugin-what">{{ plugin.what }}</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+        <ul class="plugin-list" aria-label="プラグイン">
+          <li v-for="(plugin, i) in orderedPlugins" :key="plugin.key" class="plugin">
+            <CompareShot
+              :off="withBase(plugin.shot.off)"
+              :on="withBase(plugin.shot.on)"
+              :alt="plugin.shot.alt"
+              :label="nameOf(plugin)"
+              :eager="i === 0"
+            />
+            <div class="plugin-text">
+              <div class="plugin-head">
+                <h2 class="plugin-name">
+                  <a class="plugin-link" :href="withBase(plugin.link)"><span v-for="part in plugin.nameParts" :key="part" class="plugin-name-part">{{ part }}</span></a>
+                </h2>
+                <span class="key-tag"><span class="visually-hidden">開閉キー </span>Alt+{{ plugin.key }}</span>
+              </div>
+              <p class="plugin-what">{{ plugin.what }}</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section class="setup">
+    <section id="setup" class="setup">
       <div class="inner">
         <h2 class="setup-title">導入は {{ steps.length }} 手順</h2>
         <ol class="steps">
@@ -90,40 +109,26 @@ const steps: SetupStep[] = [
 </template>
 
 <style scoped>
-@property --key-press {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
 .home {
   --home-wash: #eeecfb;
   --home-ink: #221f4b;
   --home-ink-soft: #55527e;
+  --home-tag-bg: #221f4b;
   --key-top: #ffffff;
   --key-side: #b3a9f2;
   --key-line: #221f4b;
   --key-legend: #221f4b;
-  --key-hot-top: #ff7fab;
-  --key-hot-side: #d9437f;
 
   --home-font-text: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
   --home-font-display: 'Unbounded', 'Zen Kaku Gothic New', sans-serif;
   --home-max-width: 1152px;
   --home-gutter: 24px;
+  --home-column-gap: 32px;
+  --home-row-gap: 48px;
 
-  --key-size: 72px;
-  --key-radius: 14px;
-  --key-depth: 8px;
-  --key-legend-size: 1.875rem;
-  --key-mod-legend-size: 1.125rem;
-  --key-mod-width: calc(var(--key-size) * 1.4);
   --key-line-width: 2px;
-  --key-press-down: 6px;
-  --key-speed: 90ms;
-  --tap-duration: 280ms;
-  --tap-start: 250ms;
-  --tap-step: 70ms;
+  --key-tag-radius: 8px;
+  --key-tag-depth: 3px;
 
   font-family: var(--home-font-text);
   font-feature-settings: 'palt';
@@ -143,16 +148,6 @@ const steps: SetupStep[] = [
 @media (min-width: 960px) {
   .home {
     --home-gutter: 48px;
-  }
-}
-
-@media (min-width: 1080px) {
-  .home {
-    --key-size: 96px;
-    --key-radius: 18px;
-    --key-depth: 10px;
-    --key-legend-size: 2.5rem;
-    --key-mod-legend-size: 1.5rem;
   }
 }
 
@@ -195,186 +190,112 @@ const steps: SetupStep[] = [
   color: var(--home-ink-soft);
 }
 
-.keys {
-  display: grid;
-  gap: 24px;
-  max-width: 640px;
-  margin-top: 56px;
-}
-
-.alt {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  align-self: start;
-}
-
-.plus {
-  font-family: var(--home-font-display);
-  font-size: 1.75rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--home-ink-soft);
+.setup-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 700;
+  color: var(--home-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .plugin-list {
   display: grid;
-  gap: 24px;
-  margin: 0;
+  gap: var(--home-row-gap) var(--home-column-gap);
+  margin: var(--home-row-gap) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.plugin-link {
+@media (min-width: 820px) {
+  .plugin-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.plugin-text {
   position: relative;
-  display: grid;
-  grid-template-columns: var(--key-size) minmax(0, 1fr);
-  column-gap: 20px;
-  align-content: start;
-  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.plugin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.plugin-name {
+  margin: 0;
+  font-family: var(--home-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--home-ink);
+}
+
+.plugin-link {
   color: inherit;
   text-decoration: none;
 }
 
+.plugin-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+
+.plugin-link:hover,
 .plugin-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.plugin-link:focus-visible {
+  outline: none;
+}
+
+.plugin-link:focus-visible::after {
   outline: 3px solid var(--home-ink);
   outline-offset: 6px;
-}
-
-.plugin-link .keycap {
-  grid-row: 1 / span 2;
-}
-
-.plugin-name {
-  grid-column: 2;
-  font-family: var(--home-font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--home-ink);
 }
 
 .plugin-name-part {
   display: inline-block;
 }
 
-.plugin-link:hover .plugin-name,
-.plugin-link:focus-visible .plugin-name {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+.key-tag {
+  margin-bottom: var(--key-tag-depth);
+  padding: 2px 8px;
+  border: var(--key-line-width) solid var(--key-line);
+  border-radius: var(--key-tag-radius);
+  background-color: var(--key-top);
+  box-shadow:
+    0 var(--key-tag-depth) 0 calc(-1 * var(--key-line-width)) var(--key-side),
+    0 var(--key-tag-depth) 0 0 var(--key-line);
+  font-family: var(--home-font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--key-legend);
+  white-space: nowrap;
 }
 
 .plugin-what {
-  grid-column: 2;
-  margin-top: 6px;
-  font-size: 0.875rem;
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.75;
   color: var(--home-ink-soft);
-  text-wrap: balance;
-}
-
-@media (min-width: 1080px) {
-  .keys {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 28px;
-    max-width: none;
-  }
-
-  .plugin-list {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    column-gap: 28px;
-  }
-
-  .plugin-link {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .plugin-link .keycap {
-    grid-row: auto;
-  }
-
-  .plugin-name,
-  .plugin-what {
-    grid-column: auto;
-  }
-
-  .plugin-name {
-    margin-top: 14px;
-    font-size: 1.125rem;
-  }
-
-  .plugin-name-part {
-    display: block;
-  }
-}
-
-.keycap {
-  --key-press: 0px;
-  --cap-top: var(--key-top);
-  --cap-side: var(--key-side);
-
-  display: grid;
-  place-items: center;
-  width: var(--key-size);
-  height: var(--key-size);
-  margin-bottom: var(--key-depth);
-  border: var(--key-line-width) solid var(--key-line);
-  border-radius: var(--key-radius);
-  background-color: var(--cap-top);
-  box-shadow:
-    0 calc(var(--key-depth) - var(--key-press)) 0 calc(-1 * var(--key-line-width)) var(--cap-side),
-    0 calc(var(--key-depth) - var(--key-press)) 0 0 var(--key-line);
-  transform: translateY(var(--key-press));
-  font-family: var(--home-font-display);
-  font-size: var(--key-legend-size);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--key-legend);
-}
-
-.keycap-mod {
-  width: var(--key-mod-width);
-  font-size: var(--key-mod-legend-size);
-}
-
-.keycap-mod,
-.plugin-link:hover .keycap,
-.plugin-link:focus-visible .keycap,
-.plugin-link:active .keycap {
-  --cap-top: var(--key-hot-top);
-  --cap-side: var(--key-hot-side);
-}
-
-.plugin-link:hover .keycap,
-.plugin-link:focus-visible .keycap {
-  --key-press: var(--key-press-down);
-}
-
-.plugin-link:active .keycap {
-  --key-press: var(--key-depth);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .keycap {
-    transition:
-      transform var(--key-speed) ease-out,
-      box-shadow var(--key-speed) ease-out,
-      background-color var(--key-speed) ease-out;
-    animation: key-tap var(--tap-duration) ease-in-out calc(var(--tap-start) + var(--tap-order, 0) * var(--tap-step));
-  }
-}
-
-@keyframes key-tap {
-  40% {
-    --key-press: var(--key-press-down);
-  }
+  text-wrap: pretty;
 }
 
 .setup {
   padding-top: 72px;
+  scroll-margin-top: var(--vp-nav-height);
 }
 
 .setup-title {

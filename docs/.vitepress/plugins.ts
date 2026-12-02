@@ -7,6 +7,15 @@ export type PluginEntry = {
   link: string
   /** トップページに出す 1 行の説明 */
   what: string
+  /** トップページのオフ／オン比較画像 */
+  shot: {
+    /** プラグインがオフの画像。base を含まないサイト内パス */
+    off: string
+    /** プラグインがオンの画像。base を含まないサイト内パス */
+    on: string
+    /** 2 枚の違いを伝える代替テキスト */
+    alt: string
+  }
 }
 
 export const plugins: readonly PluginEntry[] = [
@@ -15,29 +24,54 @@ export const plugins: readonly PluginEntry[] = [
     nameParts: ['AdvWindow', 'Custom'],
     link: '/plugins/adv-window-custom',
     what: 'ADV のウィンドウと選択肢を、ノベルゲーム風にする',
+    shot: {
+      off: '/home/adv-window-custom-off.webp',
+      on: '/home/adv-window-custom-on.webp',
+      alt: '同じ台詞のメッセージウィンドウ。オフは枠付きの箱、オンは画面下の半透明の帯に縁取り文字と大きな名前が乗る',
+    },
   },
   {
     key: 'F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
     what: '地面を高解像度にし、影の縞と朝夕の空の濁りを消し、海に波を重ねる',
+    shot: {
+      off: '/home/field-tweaks-off.webp',
+      on: '/home/field-tweaks-on.webp',
+      alt: '島の海辺の同じ景色。オフは海面が平坦な水色一色で、オンは波の陰影と空の映り込みが海面全体に広がる',
+    },
   },
   {
     key: 'T',
     nameParts: ['First', 'Person'],
     link: '/plugins/first-person',
     what: 'ADV とフィールドを、主人公の目線で見る',
+    shot: {
+      off: '/home/first-person-off.webp',
+      on: '/home/first-person-on.webp',
+      alt: 'オフは主人公の肩越しの三人称視点、オンは主人公の目の高さから正面のキャラを見る一人称視点',
+    },
   },
   {
     key: 'M',
     nameParts: ['MToon', 'Maid'],
     link: '/plugins/mtoon-maid',
     what: 'キャラのシェーダーを MToon にして、影・リム・輪郭線を調整する',
+    shot: {
+      off: '/home/mtoon-maid-off.webp',
+      on: '/home/mtoon-maid-on.webp',
+      alt: '同じキャラのバストアップ。オンでは MToon の陰影と輪郭線になり、瞳に影とハイライトが重なる',
+    },
   },
   {
     key: 'P',
     nameParts: ['Post', 'Effects'],
     link: '/plugins/post-effects',
     what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
+    shot: {
+      off: '/home/post-effects-off.webp',
+      on: '/home/post-effects-on.webp',
+      alt: '公園に立つキャラ。オンでは遠景がかすみ、全体に柔らかな光がかかる',
+    },
   },
 ]
