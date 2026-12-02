@@ -1,10 +1,10 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
-import HomeScene from './HomeScene.vue'
+import HomePage from './HomePage.vue'
 
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    app.component('HomeScene', HomeScene)
+    app.component('HomePage', HomePage)
   },
 } satisfies Theme

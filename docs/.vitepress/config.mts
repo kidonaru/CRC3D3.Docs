@@ -1,15 +1,10 @@
 import { defineConfig } from 'vitepress'
+import { plugins } from './plugins'
 
 // 固定値だけにはしない。リポジトリ名を変えると GitHub Pages の URL とずれる
 const base = process.env.BASE_PATH ?? '/CRC3D3.Docs/'
 
-const plugins = [
-  { text: 'AdvWindowCustom', link: '/plugins/adv-window-custom' },
-  { text: 'FieldTweaks', link: '/plugins/field-tweaks' },
-  { text: 'FirstPerson', link: '/plugins/first-person' },
-  { text: 'MToonMaid', link: '/plugins/mtoon-maid' },
-  { text: 'PostEffects', link: '/plugins/post-effects' },
-]
+const pluginLinks = plugins.map(({ nameParts, link }) => ({ text: nameParts.join(''), link }))
 
 export default defineConfig({
   lang: 'ja-JP',
@@ -17,16 +12,11 @@ export default defineConfig({
   description: 'カスタムロマンスシティ3D3（CRC 3D 3）向け BepInEx プラグインの導入と使い方',
   base,
   cleanUrls: true,
-  head: [
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
-    ['link', { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap' }],
-  ],
   lastUpdated: true,
   themeConfig: {
     nav: [
       { text: 'はじめに', link: '/guide/bepinex' },
-      { text: 'プラグイン', items: plugins },
+      { text: 'プラグイン', items: pluginLinks },
       { text: '開発者向け', link: '/dev/dev-bridge' },
     ],
     sidebar: [
@@ -38,7 +28,7 @@ export default defineConfig({
           { text: 'うまく動かないとき', link: '/guide/troubleshooting' },
         ],
       },
-      { text: 'プラグイン', items: plugins },
+      { text: 'プラグイン', items: pluginLinks },
       {
         text: '開発者向け',
         items: [{ text: 'DevBridge', link: '/dev/dev-bridge' }],
