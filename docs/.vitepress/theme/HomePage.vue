@@ -31,6 +31,12 @@ const steps: SetupStep[] = [
   },
 ]
 
+const author = {
+  handle: '@kidonaru',
+  link: 'https://twitter.com/kidonaru',
+  icon: '/twitter_icon.png',
+}
+
 const nameOf = (plugin: PluginEntry) => plugin.nameParts.join('')
 
 // plugins の順をそのまま使う案は採らない。あちらはナビゲーションの順で、オフとオンの違いが画像で伝わりやすい順と合わない
@@ -49,12 +55,15 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   <div class="home">
     <section class="hero">
       <div class="inner">
-        <h1 class="title">
-          <span class="title-line">カスタムロマンスシティ3D3 の</span><br />
-          <span class="title-line">見た目と視点を変える。</span>
-        </h1>
+        <div class="masthead">
+          <h1 class="title">CRC3D3 Plugins</h1>
+          <a class="author" :href="author.link" target="_blank" rel="noopener">
+            <img class="author-icon" :src="withBase(author.icon)" alt="" width="160" height="160" />
+            {{ author.handle }}
+          </a>
+        </div>
         <p class="lead">
-          BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
+          カスタムロマンスシティ3D3 向けの、BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
         </p>
         <a class="setup-link" href="#setup">導入の手順へ</a>
 
@@ -127,6 +136,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   --home-row-gap: 48px;
 
   --key-line-width: 2px;
+  --author-icon-size: 40px;
   --key-tag-radius: 8px;
   --key-tag-depth: 3px;
 
@@ -158,32 +168,69 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 }
 
 .hero {
-  padding: 56px 0 72px;
+  padding: 40px 0 72px;
   background-color: var(--home-wash);
 }
 
 @media (min-width: 960px) {
   .hero {
-    padding: 88px 0 96px;
+    padding: 64px 0 96px;
   }
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
 }
 
 .title {
   margin: 0;
-  font-family: var(--home-font-text);
-  font-size: clamp(1.9rem, 4.6vw + 0.5rem, 3.75rem);
-  font-weight: 900;
+  font-family: var(--home-font-display);
+  font-size: clamp(1.75rem, 2.4vw + 1rem, 2.75rem);
+  font-weight: 700;
   line-height: 1.25;
   color: var(--home-ink);
 }
 
-.title-line {
-  display: inline-block;
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: calc(var(--author-icon-size) / 2);
+  font-family: var(--home-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--home-ink-soft);
+  text-decoration: none;
+}
+
+.author:hover,
+.author:focus-visible {
+  color: var(--home-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.author:focus-visible {
+  outline: 3px solid var(--home-ink);
+  outline-offset: 4px;
+}
+
+.author-icon {
+  width: var(--author-icon-size);
+  height: var(--author-icon-size);
+  border: var(--key-line-width) solid var(--key-line);
+  border-radius: 50%;
+  background-color: var(--key-top);
+  object-fit: cover;
 }
 
 .lead {
   max-width: 36em;
-  margin: 24px 0 0;
+  margin: 20px 0 0;
   font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.9;
