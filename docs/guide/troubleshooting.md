@@ -26,5 +26,5 @@
 | プラグイン | 必要なフォルダ |
 |---|---|
 | AdvWindowCustom | `fonts`（無いとゲームのフォントで表示されます） |
-| FieldTweaks | `Textures`・`Shaders`（`Shaders` が無いと影と海面の波が動きません） |
+| FieldTweaks | `Textures`・`Shaders`（`Shaders` が無いと影の補正と海面の波が働きません） |
 | PostEffects | `PostEffects\Shaders`（無いとほとんどのエフェクトが動きません） |

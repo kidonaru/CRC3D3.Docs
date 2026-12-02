@@ -66,7 +66,7 @@ CRC 3D 3 は、起動の途中で BepInEx の管理用オブジェクトを破�
 :::
 
 1. ゲームを終了した状態で、`BepInEx\config\BepInEx.cfg` をメモ帳などで開きます
-2. `[Chainloader]` の項目にある `HideManagerGameObject` を探します
+2. `[Chainloader]` にある `HideManagerGameObject` を探します
 3. `false` を `true` に書き換えて保存します
 
 書き換えるのは最後の `HideManagerGameObject = …` の 1 行だけです。`#` で始まる英語の説明の行はそのままにします。
