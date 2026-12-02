@@ -26,10 +26,6 @@
 └── Textures\   ← 差し替える画像
 ```
 
-::: info 旧名 MaterialTweaks から移るとき
-`CRC3D3.MaterialTweaks` を入れていた場合は、`BepInEx\plugins\CRC3D3.MaterialTweaks\` を消してください。設定を引き継ぐときは `BepInEx\config\CRC3D3.MaterialTweaks.cfg` を `CRC3D3.FieldTweaks.cfg` に名前を変えます。
-:::
-
 ## 使い方
 
 `Alt+F` でウィンドウを開閉します。このキーを押したときは、同じキーのゲームの操作は働きません。
