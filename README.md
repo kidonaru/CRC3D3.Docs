@@ -1,0 +1,28 @@
+# CRC3D3.Docs
+
+カスタムロマンスシティ3D3（CRC 3D 3）向け BepInEx プラグインの、導入と使い方をまとめたドキュメントサイトです。[VitePress](https://vitepress.dev/) で作り、GitHub Pages で公開します。
+
+## 手元で確かめる
+
+Node.js 18 以降が必要です。
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/CRC3D3.Docs/ で確認する
+npm run build    # docs/.vitepress/dist に出力する
+```
+
+## 公開
+
+`main` に push すると、`.github/workflows/deploy.yml` がビルドして GitHub Pages に公開します。初回だけ、リポジトリの Settings → Pages → Build and deployment の Source を「GitHub Actions」にします。
+
+## ページの置き場所
+
+| パス | 内容 |
+|---|---|
+| `docs/guide/` | BepInEx の導入、プラグインの共通の入れ方、トラブルシュート |
+| `docs/plugins/` | プラグインごとのページ |
+| `docs/dev/` | 開発者向けツール |
+| `docs/.vitepress/config.mts` | サイドバーとナビゲーション |
+
+プラグインのページは、各リポジトリの README から利用者向けの内容を抜き出して書いています。プラグインの設定や操作を変えたときは、ここのページも合わせて直してください。
