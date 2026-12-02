@@ -2,6 +2,8 @@
 
 ゲームの画面にポストエフェクトを掛け、ウィンドウから調整・保存できます。
 
+<PluginCompare />
+
 COM3D2 / COM3D2.5 向けの [COM3D25.PostEffects.Plugin](https://github.com/kidonaru/COM3D25.PostEffects.Plugin) を CRC 3D 3 へ移植したもので、同じ 40 種類以上のエフェクトと、同じ形式のプリセットを使えます。
 
 | | |

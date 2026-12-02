@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { plugins, type PluginEntry } from '../plugins'
+import { pluginName, plugins, type PluginEntry } from '../plugins'
 import CompareShot from './CompareShot.vue'
 
 type SetupStep = {
@@ -37,14 +37,12 @@ const author = {
   icon: '/twitter_icon.png',
 }
 
-const nameOf = (plugin: PluginEntry) => plugin.nameParts.join('')
-
 // plugins の順をそのまま使う案は採らない。あちらはナビゲーションの順で、オフとオンの違いが画像で伝わりやすい順と合わない
 const homeOrder = ['PostEffects', 'FieldTweaks', 'FirstPerson', 'AdvWindowCustom', 'MToonMaid']
 
 // 順に無いプラグインを除く案は採らない。一覧に足したプラグインがトップページから黙って消える
 const rank = (plugin: PluginEntry) => {
-  const i = homeOrder.indexOf(nameOf(plugin))
+  const i = homeOrder.indexOf(pluginName(plugin))
   return i === -1 ? homeOrder.length : i
 }
 
@@ -73,7 +71,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
               :off="withBase(plugin.shot.off)"
               :on="withBase(plugin.shot.on)"
               :alt="plugin.shot.alt"
-              :label="nameOf(plugin)"
+              :label="pluginName(plugin)"
               :eager="i === 0"
             />
             <div class="plugin-text">
@@ -119,17 +117,6 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 <style scoped>
 .home {
-  --home-wash: #eeecfb;
-  --home-ink: #221f4b;
-  --home-ink-soft: #55527e;
-  --home-tag-bg: #221f4b;
-  --key-top: #ffffff;
-  --key-side: #b3a9f2;
-  --key-line: #221f4b;
-  --key-legend: #221f4b;
-
-  --home-font-text: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
-  --home-font-display: 'Unbounded', 'Zen Kaku Gothic New', sans-serif;
   --home-max-width: 1152px;
   --home-gutter: 24px;
   --home-column-gap: 32px;
@@ -140,19 +127,10 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   --key-tag-radius: 8px;
   --key-tag-depth: 3px;
 
-  font-family: var(--home-font-text);
+  font-family: var(--crc-font-text);
   font-feature-settings: 'palt';
   word-break: auto-phrase;
   line-break: strict;
-}
-
-.dark .home {
-  --home-wash: #19182f;
-  --home-ink: #f1efff;
-  --home-ink-soft: #b9b5dd;
-  --key-top: #f6f4ff;
-  --key-side: #8c82de;
-  --key-line: #0c0b1c;
 }
 
 @media (min-width: 960px) {
@@ -169,7 +147,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 .hero {
   padding: 40px 0 72px;
-  background-color: var(--home-wash);
+  background-color: var(--crc-wash);
 }
 
 @media (min-width: 960px) {
@@ -187,11 +165,11 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 .title {
   margin: 0;
-  font-family: var(--home-font-display);
+  font-family: var(--crc-font-display);
   font-size: clamp(1.75rem, 2.4vw + 1rem, 2.75rem);
   font-weight: 700;
   line-height: 1.25;
-  color: var(--home-ink);
+  color: var(--crc-ink);
 }
 
 .author {
@@ -199,32 +177,32 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   align-items: center;
   gap: 10px;
   border-radius: calc(var(--author-icon-size) / 2);
-  font-family: var(--home-font-display);
+  font-family: var(--crc-font-display);
   font-size: 1rem;
   font-weight: 500;
-  color: var(--home-ink-soft);
+  color: var(--crc-ink-soft);
   text-decoration: none;
 }
 
 .author:hover,
 .author:focus-visible {
-  color: var(--home-ink);
+  color: var(--crc-ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .author:focus-visible {
-  outline: 3px solid var(--home-ink);
+  outline: 3px solid var(--crc-ink);
   outline-offset: 4px;
 }
 
 .author-icon {
   width: var(--author-icon-size);
   height: var(--author-icon-size);
-  border: var(--key-line-width) solid var(--key-line);
+  border: var(--key-line-width) solid var(--crc-key-line);
   border-radius: 50%;
-  background-color: var(--key-top);
+  background-color: var(--crc-key-top);
   object-fit: cover;
 }
 
@@ -234,14 +212,14 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.9;
-  color: var(--home-ink-soft);
+  color: var(--crc-ink-soft);
 }
 
 .setup-link {
   display: inline-block;
   margin-top: 16px;
   font-weight: 700;
-  color: var(--home-ink);
+  color: var(--crc-ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -275,11 +253,11 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 .plugin-name {
   margin: 0;
-  font-family: var(--home-font-display);
+  font-family: var(--crc-font-display);
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.35;
-  color: var(--home-ink);
+  color: var(--crc-ink);
 }
 
 .plugin-link {
@@ -306,7 +284,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 }
 
 .plugin-link:focus-visible::after {
-  outline: 3px solid var(--home-ink);
+  outline: 3px solid var(--crc-ink);
   outline-offset: 6px;
 }
 
@@ -317,17 +295,17 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 .key-tag {
   margin-bottom: var(--key-tag-depth);
   padding: 2px 8px;
-  border: var(--key-line-width) solid var(--key-line);
+  border: var(--key-line-width) solid var(--crc-key-line);
   border-radius: var(--key-tag-radius);
-  background-color: var(--key-top);
+  background-color: var(--crc-key-top);
   box-shadow:
-    0 var(--key-tag-depth) 0 calc(-1 * var(--key-line-width)) var(--key-side),
-    0 var(--key-tag-depth) 0 0 var(--key-line);
-  font-family: var(--home-font-display);
+    0 var(--key-tag-depth) 0 calc(-1 * var(--key-line-width)) var(--crc-key-side),
+    0 var(--key-tag-depth) 0 0 var(--crc-key-line);
+  font-family: var(--crc-font-display);
   font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--key-legend);
+  color: var(--crc-key-legend);
   white-space: nowrap;
 }
 
@@ -336,7 +314,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.75;
-  color: var(--home-ink-soft);
+  color: var(--crc-ink-soft);
   text-wrap: pretty;
 }
 
@@ -347,7 +325,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 .setup-title {
   margin: 0;
-  font-family: var(--home-font-text);
+  font-family: var(--crc-font-text);
   font-size: 1.75rem;
   font-weight: 900;
   line-height: 1.4;
@@ -376,7 +354,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 
 .step-number {
   display: block;
-  font-family: var(--home-font-display);
+  font-family: var(--crc-font-display);
   font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;

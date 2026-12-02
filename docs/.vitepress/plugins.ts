@@ -18,6 +18,9 @@ export type PluginEntry = {
   }
 }
 
+/** プラグインの正式名（例 `AdvWindowCustom`）を返す */
+export const pluginName = (plugin: PluginEntry) => plugin.nameParts.join('')
+
 export const plugins: readonly PluginEntry[] = [
   {
     key: 'N',

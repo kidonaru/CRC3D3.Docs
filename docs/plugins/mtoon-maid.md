@@ -2,6 +2,8 @@
 
 名前のあるキャラのトゥーンシェーダーを、MToon（VRM）ベースのシェーダーに置き換えます。
 
+<PluginCompare />
+
 COM3D2 / COM3D2.5 向けの [COM3D2.MToonMaid.Plugin](https://github.com/kidonaru/COM3D2.MToonMaid.Plugin)（v1.2.1.0）を CRC 3D 3 へ移植したもので、同じ項目で調整でき、同じ形式のプリセットを使えます。
 
 影色・境界・リム・輪郭線などを部位ごとに調整でき、ゲームの陰影やリム・線の色を引き継いだまま MToon の表現を足せます。ゲーム独自の表現（屋内外・時間帯のキャラ照明、前髪越しに描く目と眉、ディザのフェードなど）は MToon にしても働きます。

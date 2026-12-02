@@ -24,5 +24,7 @@ npm run build    # docs/.vitepress/dist に出力する
 | `docs/plugins/` | プラグインごとのページ |
 | `docs/dev/` | 開発者向けツール |
 | `docs/.vitepress/config.mts` | サイドバーとナビゲーション |
+| `docs/.vitepress/plugins.ts` | プラグインの一覧。ナビゲーション、トップページ、比較画像がここを読む |
+| `docs/public/home/` | オフ／オンの比較画像（1600×900 の WebP） |
 
 プラグインのページは、各リポジトリの README から利用者向けの内容を抜き出して書いています。プラグインの設定や操作を変えたときは、ここのページも合わせて直してください。

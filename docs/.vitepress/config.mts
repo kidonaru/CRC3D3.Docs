@@ -1,10 +1,10 @@
 import { defineConfig } from 'vitepress'
-import { plugins } from './plugins'
+import { pluginName, plugins } from './plugins'
 
 // 固定値だけにはしない。リポジトリ名を変えると GitHub Pages の URL とずれる
 const base = process.env.BASE_PATH ?? '/CRC3D3.Docs/'
 
-const pluginLinks = plugins.map(({ nameParts, link }) => ({ text: nameParts.join(''), link }))
+const pluginLinks = plugins.map((plugin) => ({ text: pluginName(plugin), link: plugin.link }))
 
 export default defineConfig({
   lang: 'ja-JP',

@@ -3,7 +3,7 @@ import { ref } from 'vue'
 
 /**
  * 同じ場面のオフ／オンの画像を重ね、境界を左右に動かして見比べる部品。
- * 画像は 16:9（1600×900）を前提に枠を作る。色と書体は親の `.home` の変数を使う。
+ * 画像は 16:9（1600×900）を前提に枠を作る。色と書体はサイト共通の `--crc-` 変数（tokens.css）を使う。
  */
 const props = defineProps<{
   /** プラグインがオフの画像の URL（base 適用済み） */
@@ -96,12 +96,12 @@ function onKeydown(event: KeyboardEvent) {
   aspect-ratio: 16 / 9;
   margin-bottom: var(--compare-depth);
   overflow: hidden;
-  border: var(--compare-line-width) solid var(--key-line);
+  border: var(--compare-line-width) solid var(--crc-key-line);
   border-radius: var(--compare-radius);
-  background-color: var(--key-side);
+  background-color: var(--crc-key-side);
   box-shadow:
-    0 var(--compare-depth) 0 calc(-1 * var(--compare-line-width)) var(--key-side),
-    0 var(--compare-depth) 0 0 var(--key-line);
+    0 var(--compare-depth) 0 calc(-1 * var(--compare-line-width)) var(--crc-key-side),
+    0 var(--compare-depth) 0 0 var(--crc-key-line);
   user-select: none;
 }
 
@@ -112,7 +112,7 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .compare:has(.range:focus-visible) {
-  outline: 3px solid var(--home-ink);
+  outline: 3px solid var(--crc-ink);
   outline-offset: 4px;
 }
 
@@ -122,7 +122,7 @@ function onKeydown(event: KeyboardEvent) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  color: var(--home-ink);
+  color: var(--crc-ink);
 }
 
 .shot-off {
@@ -134,8 +134,8 @@ function onKeydown(event: KeyboardEvent) {
   bottom: var(--compare-tag-inset);
   padding: 2px 8px;
   border-radius: 6px;
-  background-color: var(--home-tag-bg);
-  font-family: var(--home-font-text);
+  background-color: var(--crc-tag-bg);
+  font-family: var(--crc-font-text);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.5;
@@ -159,8 +159,8 @@ function onKeydown(event: KeyboardEvent) {
   transform: translateX(-50%);
   background-color: var(--compare-white);
   box-shadow:
-    -1px 0 0 var(--key-line),
-    1px 0 0 var(--key-line);
+    -1px 0 0 var(--crc-key-line),
+    1px 0 0 var(--crc-key-line);
   pointer-events: none;
 }
 
@@ -175,7 +175,7 @@ function onKeydown(event: KeyboardEvent) {
   box-sizing: border-box;
   width: var(--grip-size);
   height: var(--grip-size);
-  border: var(--compare-line-width) solid var(--key-line);
+  border: var(--compare-line-width) solid var(--crc-key-line);
   border-radius: 50%;
   background-color: var(--compare-white);
   transform: translate(-50%, -50%);
@@ -188,11 +188,11 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .grip::before {
-  border-right: var(--grip-arrow) solid var(--home-tag-bg);
+  border-right: var(--grip-arrow) solid var(--crc-tag-bg);
 }
 
 .grip::after {
-  border-left: var(--grip-arrow) solid var(--home-tag-bg);
+  border-left: var(--grip-arrow) solid var(--crc-tag-bg);
 }
 
 /* 入力を枠と同じ幅にする案は採らない。つまみの幅の半分だけ値が端で詰まり、境界がカーソルからずれる */

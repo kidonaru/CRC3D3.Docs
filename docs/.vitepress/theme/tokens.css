@@ -1,0 +1,22 @@
+:root {
+  --crc-wash: #eeecfb;
+  --crc-ink: #221f4b;
+  --crc-ink-soft: #55527e;
+  --crc-tag-bg: #221f4b;
+  --crc-key-top: #ffffff;
+  --crc-key-side: #b3a9f2;
+  --crc-key-line: #221f4b;
+  --crc-key-legend: #221f4b;
+
+  --crc-font-text: 'Zen Kaku Gothic New', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  --crc-font-display: 'Unbounded', 'Zen Kaku Gothic New', sans-serif;
+}
+
+.dark {
+  --crc-wash: #19182f;
+  --crc-ink: #f1efff;
+  --crc-ink-soft: #b9b5dd;
+  --crc-key-top: #f6f4ff;
+  --crc-key-side: #8c82de;
+  --crc-key-line: #0c0b1c;
+}
