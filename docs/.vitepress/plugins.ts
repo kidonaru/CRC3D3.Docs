@@ -21,16 +21,17 @@ export type PluginEntry = {
 /** プラグインの正式名（例 `AdvWindowCustom`）を返す */
 export const pluginName = (plugin: PluginEntry) => plugin.nameParts.join('')
 
+/** プラグインの一覧。この並び順のままサイドバーとトップページに出る */
 export const plugins: readonly PluginEntry[] = [
   {
-    key: 'N',
-    nameParts: ['AdvWindow', 'Custom'],
-    link: '/plugins/adv-window-custom',
-    what: 'ADV のウィンドウと選択肢を、ノベルゲーム風にする',
+    key: 'P',
+    nameParts: ['Post', 'Effects'],
+    link: '/plugins/post-effects',
+    what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
     shot: {
-      off: '/home/adv-window-custom-off.webp',
-      on: '/home/adv-window-custom-on.webp',
-      alt: '同じ台詞のメッセージウィンドウ。オフは枠付きの箱、オンは画面下の半透明の帯に縁取り文字と大きな名前が乗る',
+      off: '/home/post-effects-off.webp',
+      on: '/home/post-effects-on.webp',
+      alt: '観覧車の脇を延びる大通り。オンでは道の先が空色にかすみ、明るい部分がほのかに光って、全体が柔らかい色調になる',
     },
   },
   {
@@ -56,6 +57,17 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
+    key: 'N',
+    nameParts: ['AdvWindow', 'Custom'],
+    link: '/plugins/adv-window-custom',
+    what: 'ADV のウィンドウと選択肢を、ノベルゲーム風にする',
+    shot: {
+      off: '/home/adv-window-custom-off.webp',
+      on: '/home/adv-window-custom-on.webp',
+      alt: '同じ台詞のメッセージウィンドウ。オフは枠付きの箱、オンは画面下の半透明の帯に縁取り文字と大きな名前が乗る',
+    },
+  },
+  {
     key: 'M',
     nameParts: ['MToon', 'Maid'],
     link: '/plugins/mtoon-maid',
@@ -64,17 +76,6 @@ export const plugins: readonly PluginEntry[] = [
       off: '/home/mtoon-maid-off.webp',
       on: '/home/mtoon-maid-on.webp',
       alt: '同じキャラのバストアップ。オンでは MToon の陰影と輪郭線になり、瞳に影とハイライトが重なる',
-    },
-  },
-  {
-    key: 'P',
-    nameParts: ['Post', 'Effects'],
-    link: '/plugins/post-effects',
-    what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
-    shot: {
-      off: '/home/post-effects-off.webp',
-      on: '/home/post-effects-on.webp',
-      alt: '観覧車の脇を延びる大通り。オンでは道の先が空色にかすみ、明るい部分がほのかに光って、全体が柔らかい色調になる',
     },
   },
 ]

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { pluginName, plugins, type PluginEntry } from '../plugins'
+import { pluginName, plugins } from '../plugins'
 import CompareShot from './CompareShot.vue'
 
 type SetupStep = {
@@ -38,17 +38,6 @@ const author = {
   link: 'https://twitter.com/kidonaru',
   icon: '/twitter_icon.png',
 }
-
-// plugins の順をそのまま使う案は採らない。あちらはナビゲーションの順で、オフとオンの違いが画像で伝わりやすい順と合わない
-const homeOrder = ['PostEffects', 'FieldTweaks', 'FirstPerson', 'AdvWindowCustom', 'MToonMaid']
-
-// 順に無いプラグインを除く案は採らない。一覧に足したプラグインがトップページから黙って消える
-const rank = (plugin: PluginEntry) => {
-  const i = homeOrder.indexOf(pluginName(plugin))
-  return i === -1 ? homeOrder.length : i
-}
-
-const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
 </script>
 
 <template>
@@ -68,7 +57,7 @@ const orderedPlugins = [...plugins].sort((a, b) => rank(a) - rank(b))
         <a class="setup-link" href="#setup">導入の手順へ</a>
 
         <ul class="plugin-list" aria-label="プラグイン">
-          <li v-for="(plugin, i) in orderedPlugins" :key="plugin.key" class="plugin">
+          <li v-for="(plugin, i) in plugins" :key="plugin.key" class="plugin">
             <CompareShot
               :off="withBase(plugin.shot.off)"
               :on="withBase(plugin.shot.on)"
