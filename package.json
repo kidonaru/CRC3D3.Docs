@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
-    "preview": "vitepress preview docs"
+    "preview": "vitepress preview docs",
+    "card": "node scripts/card/render.mjs"
   },
   "devDependencies": {
+    "playwright-core": "^1.65.2",
     "vitepress": "^1.6.4"
   }
 }

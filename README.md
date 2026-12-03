@@ -26,5 +26,9 @@ npm run build    # docs/.vitepress/dist に出力する
 | `docs/.vitepress/config.mts` | サイドバーとナビゲーション |
 | `docs/.vitepress/plugins.ts` | プラグインの一覧。ナビゲーション、トップページ、比較画像がここを読む |
 | `docs/public/home/` | オフ／オンの比較画像（1600×900 の WebP） |
+| `docs/public/card.jpg` | X などにリンクを貼ったときに出るカード画像（1200×630）。`scripts/card/` で作る |
+| `scripts/card/` | カード画像の型紙（`card.html`）と、それを撮って書き出すスクリプト（`render.mjs`） |
+
+カード画像を作り直すときは `npm run card` を実行し、できた `docs/public/card.jpg` をコミットします。手元の Google Chrome を使うので、Chrome を入れておいてください。使う比較画像は `render.mjs` の `SHOT` で変えられます。
 
 利用者向けの説明（導入・使い方・設定）は、このサイトのプラグインのページだけに書きます。各リポジトリの README には概要とこのサイトへのリンクだけを置いています。プラグインの設定や操作を変えたときは、このサイトのページを直してください。
