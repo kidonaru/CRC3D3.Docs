@@ -13,7 +13,7 @@ ADV（会話パート）とフィールド（移動パート）を、主人公�
 
 ## 導入
 
-[プラグインの導入](/guide/install-plugin) の手順で zip を展開します。`BepInEx\plugins\CRC3D3.FirstPerson\CRC3D3.FirstPerson.dll` に置かれます。
+[Releases](https://github.com/kidonaru/CRC3D3.FirstPerson/releases) から zip をダウンロードし、ゲームを終了した状態で、zip の中身を**ゲームフォルダ**（`CRC 3D 3.exe` があるフォルダ）へそのまま展開します。`BepInEx\plugins\CRC3D3.FirstPerson\CRC3D3.FirstPerson.dll` に置かれます。
 
 ## 場面ごとの既定
 

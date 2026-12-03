@@ -20,7 +20,7 @@ ADV のメッセージウィンドウと選択肢の見た目を、ノベルゲ�
 
 ## 導入
 
-[プラグインの導入](/guide/install-plugin) の手順で zip を展開します。次のように置かれます。
+[Releases](https://github.com/kidonaru/CRC3D3.AdvWindowCustom/releases) から zip をダウンロードし、ゲームを終了した状態で、zip の中身を**ゲームフォルダ**（`CRC 3D 3.exe` があるフォルダ）へそのまま展開します。次のように置かれます。
 
 ```
 （ゲームフォルダ）\BepInEx\plugins\CRC3D3.AdvWindowCustom\
