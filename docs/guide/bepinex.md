@@ -7,17 +7,17 @@
 | もの | 内容 |
 |---|---|
 | カスタムロマンスシティ3D3（CRC 3D 3） | インストール済みのもの |
-| BepInEx 5.4.21（x64 版） | 動作を確認している版です |
+| BepInEx 5.4.23.6（win_x64 版） | 動作を確認している版です |
 
 ::: tip 版について
-プラグインは BepInEx 5 向けに作っていて、BepInEx 6（プレリリース版）では確かめていません。5.4 系の他の版も確認していないので、迷ったら 5.4.21 を使ってください。
+プラグインは BepInEx 5 向けに作っていて、BepInEx 6（プレリリース版）では確かめていません。迷ったら 5.4.23.6 を使ってください。5.4.21 でも動きます。
 :::
 
 ## 1. BepInEx をダウンロードする
 
-[BepInEx 5.4.21 のリリースページ](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.21) の「Assets」から **`BepInEx_x64_5.4.21.0.zip`** をダウンロードします。
+[BepInEx 5.4.23.6 のリリースページ](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6) の「Assets」から **`BepInEx_win_x64_5.4.23.6.zip`** をダウンロードします。
 
-`x86` や `unix` の付いたファイルは別の環境向けです。CRC 3D 3 は 64bit のゲームなので `x64` を選びます。
+`win_x86`・`linux`・`macos` の付いたファイルは別の環境向けです。CRC 3D 3 は 64bit の Windows 用ゲームなので `win_x64` を選びます。
 
 ## 2. ゲームフォルダへ展開する
 
@@ -33,11 +33,12 @@
 │   └── core\
 ├── winhttp.dll       ← 追加
 ├── doorstop_config.ini ← 追加
+├── .doorstop_version ← 追加
 └── changelog.txt     ← 追加
 ```
 
 ::: warning よくある間違い
-`BepInEx_x64_5.4.21.0` のようなフォルダごと置くと動きません。`winhttp.dll` が `CRC 3D 3.exe` と同じ場所にあるか確かめてください。
+`BepInEx_win_x64_5.4.23.6` のようなフォルダごと置くと動きません。`winhttp.dll` が `CRC 3D 3.exe` と同じ場所にあるか確かめてください。
 :::
 
 ## 3. 一度ゲームを起動して終了する
@@ -103,7 +104,7 @@ Enabled = true
 ゲームを起動してから終了し、`BepInEx\LogOutput.log` の先頭が次のようになっていれば導入できています。
 
 ```
-[Message:   BepInEx] BepInEx 5.4.21.0 - CRC 3D 3 (…)
+[Message:   BepInEx] BepInEx 5.4.23.6 - CRC 3D 3 (…)
 [Info   :   BepInEx] Running under Unity v2022.3.62…
 ```
 
@@ -111,4 +112,4 @@ Enabled = true
 
 ## BepInEx を取り除くには
 
-ゲームフォルダから `winhttp.dll` を消すと、BepInEx とすべてのプラグインが読み込まれなくなります。完全に消すときは、さらに `BepInEx` フォルダ・`doorstop_config.ini`・`changelog.txt` を消します。
+ゲームフォルダから `winhttp.dll` を消すと、BepInEx とすべてのプラグインが読み込まれなくなります。完全に消すときは、さらに `BepInEx` フォルダ・`doorstop_config.ini`・`.doorstop_version`・`changelog.txt` を消します。

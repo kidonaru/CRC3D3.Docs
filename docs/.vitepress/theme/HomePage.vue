@@ -13,7 +13,7 @@ type SetupStep = {
 const steps: SetupStep[] = [
   {
     title: 'BepInEx を入れる',
-    body: 'BepInEx 5.4.21（x64）をゲームフォルダに展開し、BepInEx.cfg を 1 か所書き換えます。',
+    body: 'BepInEx 5.4.23.6（win_x64）をゲームフォルダに展開し、BepInEx.cfg を 1 か所書き換えます。',
     linkText: 'BepInEx の導入',
     link: '/guide/bepinex',
   },
