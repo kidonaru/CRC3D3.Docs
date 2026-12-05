@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { pluginName, plugins } from '../plugins'
+import { pluginName, plugins, releaseDate } from '../plugins'
 import CompareShot from './CompareShot.vue'
 
 type SetupStep = {
@@ -30,6 +30,13 @@ const steps: SetupStep[] = [
     link: '/guide/troubleshooting',
   },
 ]
+
+/** 公開日の新しい順に、日付を目立たせるプラグインの数 */
+const highlightedReleaseCount = 3
+
+const recentlyReleased = new Set(
+  [...plugins].sort((a, b) => b.release.date.localeCompare(a.release.date)).slice(0, highlightedReleaseCount),
+)
 
 const officialSite = 'https://crc3d3.jp/index.html'
 
@@ -73,6 +80,7 @@ const author = {
                 <span class="key-tag"><span class="visually-hidden">開閉キー </span>Alt+{{ plugin.key }}</span>
               </div>
               <p class="plugin-what">{{ plugin.what }}</p>
+              <p class="plugin-release" :class="{ 'plugin-release--new': recentlyReleased.has(plugin) }">{{ plugin.release.version }}・{{ releaseDate(plugin) }} 更新</p>
             </div>
           </li>
         </ul>
@@ -307,6 +315,19 @@ const author = {
   line-height: 1.75;
   color: var(--crc-ink-soft);
   text-wrap: pretty;
+}
+
+.plugin-release {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--crc-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.plugin-release--new {
+  font-weight: 700;
+  color: var(--crc-new);
 }
 
 .setup {

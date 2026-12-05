@@ -9,6 +9,7 @@ COM3D2 / COM3D2.5 向けの [COM3D25.PostEffects.Plugin](https://github.com/kido
 | | |
 |---|---|
 | 開閉キー | `Alt+P` |
+| 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.PostEffects.Plugin/releases) |
 | 設定ファイル | `BepInEx\config\PostEffects.xml` |
 

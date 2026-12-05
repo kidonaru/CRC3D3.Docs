@@ -15,6 +15,7 @@ ADV のメッセージウィンドウと選択肢の見た目を、ノベルゲ�
 | | |
 |---|---|
 | 開閉キー | `Alt+N` |
+| 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.AdvWindowCustom/releases) |
 | 設定ファイル | `BepInEx\config\CRC3D3.AdvWindowCustom.cfg` |
 

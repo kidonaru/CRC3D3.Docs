@@ -5,6 +5,13 @@ export type PluginEntry = {
   nameParts: string[]
   /** base を含まないサイト内パス */
   link: string
+  /** GitHub Releases の最新版。リリースのたびに書き換える */
+  release: {
+    /** タグ名（例 `v0.3.0`） */
+    version: string
+    /** 公開日（日本時間、`YYYY-MM-DD`） */
+    date: string
+  }
   /** トップページに出す 1 行の説明 */
   what: string
   /** トップページのオフ／オン比較画像 */
@@ -18,6 +25,9 @@ export type PluginEntry = {
   }
 }
 
+/** 公開日を `2026/12/05` の形で返す */
+export const releaseDate = (plugin: PluginEntry) => plugin.release.date.replaceAll('-', '/')
+
 /** プラグインの正式名（例 `AdvWindowCustom`）を返す */
 export const pluginName = (plugin: PluginEntry) => plugin.nameParts.join('')
 
@@ -27,6 +37,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'P',
     nameParts: ['Post', 'Effects'],
     link: '/plugins/post-effects',
+    release: { version: 'v0.3.0', date: '2026-12-05' },
     what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
     shot: {
       off: '/home/post-effects-off.webp',
@@ -38,6 +49,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
+    release: { version: 'v0.1.1', date: '2026-12-05' },
     what: '地面を高解像度にし、影の縞と朝夕の空の濁りを消し、海に波を重ねる',
     shot: {
       off: '/home/field-tweaks-off.webp',
@@ -49,6 +61,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'T',
     nameParts: ['First', 'Person'],
     link: '/plugins/first-person',
+    release: { version: 'v0.1.1', date: '2026-12-05' },
     what: 'ADV とフィールドを、主人公の目線で見る',
     shot: {
       off: '/home/first-person-off.webp',
@@ -60,6 +73,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'N',
     nameParts: ['AdvWindow', 'Custom'],
     link: '/plugins/adv-window-custom',
+    release: { version: 'v0.1.0', date: '2026-12-03' },
     what: 'ADV のウィンドウと選択肢を、ノベルゲーム風にする',
     shot: {
       off: '/home/adv-window-custom-off.webp',
@@ -71,6 +85,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'M',
     nameParts: ['MToon', 'Maid'],
     link: '/plugins/mtoon-maid',
+    release: { version: 'v0.1.0', date: '2026-12-03' },
     what: 'キャラのシェーダーを MToon にして、影・リム・輪郭線を調整する',
     shot: {
       off: '/home/mtoon-maid-off.webp',
@@ -79,3 +94,15 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
 ]
+
+/**
+ * Markdown のページ（`page.relativePath`）に対応するプラグインを返す。
+ * 対応が無いときは例外を投げ、ビルドを失敗させる。`caller` は例外の文言に出す部品名
+ */
+export const pluginForPage = (relativePath: string, caller: string): PluginEntry => {
+  const link = '/' + relativePath.replace(/\.md$/, '')
+  const found = plugins.find((entry) => entry.link === link)
+  // 対応が無いときに何も出さない案は採らない。置き場所の誤りや plugins.ts への書き忘れに誰も気づけない
+  if (!found) throw new Error(`${caller}: ${relativePath} に対応するプラグインが plugins.ts に無い（link が ${link} の項目を探した）`)
+  return found
+}

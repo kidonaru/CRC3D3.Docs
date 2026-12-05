@@ -3,6 +3,7 @@ import type { Theme } from 'vitepress'
 import './tokens.css'
 import HomePage from './HomePage.vue'
 import PluginCompare from './PluginCompare.vue'
+import PluginRelease from './PluginRelease.vue'
 
 export default {
   extends: DefaultTheme,
@@ -12,5 +13,6 @@ export default {
     if (import.meta.env.SSR) app.config.throwUnhandledErrorInProduction = true
     app.component('HomePage', HomePage)
     app.component('PluginCompare', PluginCompare)
+    app.component('PluginRelease', PluginRelease)
   },
 } satisfies Theme

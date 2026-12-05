@@ -12,6 +12,7 @@
 | | |
 |---|---|
 | 開閉キー | `Alt+F` |
+| 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.FieldTweaks/releases) |
 | 設定ファイル | `BepInEx\config\CRC3D3.FieldTweaks.cfg` |
 

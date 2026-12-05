@@ -8,6 +8,7 @@ ADV（会話パート）とフィールド（移動パート）を、主人公�
 |---|---|
 | 開閉キー | `Alt+T` |
 | 一人称の切り替え | `F8` |
+| 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.FirstPerson/releases) |
 | 設定ファイル | `BepInEx\config\CRC3D3.FirstPerson.cfg` |
 

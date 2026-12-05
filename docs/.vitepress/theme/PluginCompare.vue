@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { pluginName, plugins } from '../plugins'
+import { pluginForPage, pluginName } from '../plugins'
 import CompareShot from './CompareShot.vue'
 
 /**
@@ -10,14 +10,7 @@ import CompareShot from './CompareShot.vue'
  */
 const { page } = useData()
 
-const plugin = computed(() => {
-  const path = page.value.relativePath
-  const link = '/' + path.replace(/\.md$/, '')
-  const found = plugins.find((entry) => entry.link === link)
-  // 対応が無いときに何も出さない案は採らない。置き場所の誤りや plugins.ts への書き忘れに誰も気づけない
-  if (!found) throw new Error(`PluginCompare: ${path} に対応するプラグインが plugins.ts に無い（link が ${link} の項目を探した）`)
-  return found
-})
+const plugin = computed(() => pluginForPage(page.value.relativePath, 'PluginCompare'))
 </script>
 
 <template>

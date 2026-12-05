@@ -11,6 +11,7 @@ COM3D2 / COM3D2.5 向けの [COM3D2.MToonMaid.Plugin](https://github.com/kidonar
 | | |
 |---|---|
 | 開閉キー | `Alt+M` |
+| 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.MToonMaid.Plugin/releases) |
 | 設定ファイル | `BepInEx\config\MToonMaid.xml` と `BepInEx\config\MToonMaid\` |
 
