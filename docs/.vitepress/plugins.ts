@@ -37,7 +37,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'P',
     nameParts: ['Post', 'Effects'],
     link: '/plugins/post-effects',
-    release: { version: 'v0.3.1', date: '2026-12-05' },
+    release: { version: 'v0.4.0', date: '2026-12-06' },
     what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
     shot: {
       off: '/home/post-effects-off.webp',
@@ -49,7 +49,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
-    release: { version: 'v0.1.1', date: '2026-12-05' },
+    release: { version: 'v0.2.0', date: '2026-12-06' },
     what: 'フィールドの空・雲・星・海を描き直し、地面と影の見た目を整える',
     shot: {
       off: '/home/field-tweaks-off.webp',
