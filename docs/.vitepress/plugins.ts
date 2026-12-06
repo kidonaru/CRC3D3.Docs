@@ -50,7 +50,7 @@ export const plugins: readonly PluginEntry[] = [
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
     release: { version: 'v0.1.1', date: '2026-12-05' },
-    what: '地面を高解像度にし、影の縞と朝夕の空の濁りを消し、海に波を重ねる',
+    what: 'フィールドの空・雲・星・海を描き直し、地面と影の見た目を整える',
     shot: {
       off: '/home/field-tweaks-off.webp',
       on: '/home/field-tweaks-on.webp',
