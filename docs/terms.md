@@ -19,6 +19,7 @@
 | AdvWindowCustom | [kidonaru/CRC3D3.AdvWindowCustom](https://github.com/kidonaru/CRC3D3.AdvWindowCustom) |
 | FieldTweaks | [kidonaru/CRC3D3.FieldTweaks](https://github.com/kidonaru/CRC3D3.FieldTweaks) |
 | FirstPerson | [kidonaru/CRC3D3.FirstPerson](https://github.com/kidonaru/CRC3D3.FirstPerson) |
+| PerfTweaks | [kidonaru/CRC3D3.PerfTweaks](https://github.com/kidonaru/CRC3D3.PerfTweaks) |
 | MToonMaid | [kidonaru/CRC3D3.MToonMaid.Plugin](https://github.com/kidonaru/CRC3D3.MToonMaid.Plugin) |
 | PostEffects | [kidonaru/CRC3D3.PostEffects.Plugin](https://github.com/kidonaru/CRC3D3.PostEffects.Plugin) |
 | DevBridge | [kidonaru/CRC3D3.DevBridge](https://github.com/kidonaru/CRC3D3.DevBridge) |

@@ -26,4 +26,5 @@
 |---|---|
 | AdvWindowCustom | `fonts`（無いとゲームのフォントで表示されます） |
 | FieldTweaks | `Textures`・`Shaders`（`Shaders` が無いと影の補正・海面の波・水平線のかすみ・観覧車の彩度・星・雲が働きません） |
+| PerfTweaks | `Shaders`（無いと隠れた背景を描かない機能が働きません） |
 | PostEffects | `PostEffects\Shaders`（無いとほとんどのエフェクトが動きません） |
