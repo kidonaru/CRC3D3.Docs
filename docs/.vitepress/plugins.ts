@@ -58,6 +58,18 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
+    key: 'O',
+    nameParts: ['Perf', 'Tweaks'],
+    link: '/plugins/perf-tweaks',
+    release: { version: 'v0.1.0', date: '2026-12-08' },
+    what: '見えていない物や遠くの小さな物の処理を減らして、フィールドを軽くする',
+    shot: {
+      off: '/home/perf-tweaks-off.webp',
+      on: '/home/perf-tweaks-on.webp',
+      alt: '夜の広場を真上から見た図。カメラに映る範囲の中で、物陰で見えない物がオフでは塗られ、オンでは輪郭だけになり描かれない',
+    },
+  },
+  {
     key: 'T',
     nameParts: ['First', 'Person'],
     link: '/plugins/first-person',

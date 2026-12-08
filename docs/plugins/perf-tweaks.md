@@ -2,8 +2,11 @@
 
 見えていない物や遠くの小さな物の処理を減らして、フィールドを軽くします。見た目はできるだけ変えません。
 
+<PluginCompare />
+
 | | |
 |---|---|
+| 最新版 | <PluginRelease /> |
 | 開閉キー | `Alt+O` |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.PerfTweaks/releases) |
 | 設定ファイル | `BepInEx\config\CRC3D3.PerfTweaks.cfg` |
