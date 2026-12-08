@@ -31,7 +31,8 @@
 [Releases](https://github.com/kidonaru/CRC3D3.PerfTweaks/releases) から zip をダウンロードし、ゲームを終了した状態で、zip の中身を**ゲームフォルダ**（`CRC 3D 3.exe` があるフォルダ）へそのまま展開します。次のように置かれます。
 
 ```
-（ゲームフォルダ）\BepInEx\plugins\CRC3D3.PerfTweaks├── CRC3D3.PerfTweaks.dll
+（ゲームフォルダ）\BepInEx\plugins\CRC3D3.PerfTweaks\
+├── CRC3D3.PerfTweaks.dll
 └── Shaders\    ← 無いと隠れた背景を描かない機能が働かない
 ```
 
