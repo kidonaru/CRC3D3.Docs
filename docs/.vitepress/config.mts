@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { pluginName, plugins } from './plugins'
+import { pluginCardFile, pluginName, plugins } from './plugins'
 
 // 固定値だけにはしない。リポジトリ名を変えると GitHub Pages の URL とずれる
 const base = process.env.BASE_PATH ?? '/CRC3D3.Docs/'
@@ -7,11 +7,15 @@ const base = process.env.BASE_PATH ?? '/CRC3D3.Docs/'
 const origin = process.env.SITE_ORIGIN ?? 'https://kidonaru.github.io'
 
 /** リンクを貼ったときに出すカード画像。`npm run card`（scripts/card/render.mjs）がこの寸法で docs/public に書き出す */
-const card = {
+const cardSize = { width: 1200, height: 630 }
+const siteCard = {
   file: 'card.jpg',
-  width: 1200,
-  height: 630,
   alt: 'ゲーム画面の左半分をプラグインのオフ、右半分をオンで並べた比較と、サイト名 CRC3D3 Plugins',
+}
+const cardFor = (path: string) => {
+  const plugin = plugins.find((entry) => entry.link === `/${path}`)
+  if (!plugin) return siteCard
+  return { file: pluginCardFile(plugin), alt: `プラグイン名 ${pluginName(plugin)} と、オフとオンの比較。${plugin.shot.alt}` }
 }
 
 const pluginLinks = plugins.map((plugin) => ({ text: pluginName(plugin), link: plugin.link }))
@@ -30,6 +34,7 @@ export default defineConfig({
   ],
   transformHead(ctx) {
     const path = ctx.page.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, ctx.siteConfig.cleanUrls ? '' : '.html')
+    const card = cardFor(path)
     return [
       ['meta', { property: 'og:type', content: 'website' }],
       ['meta', { property: 'og:site_name', content: ctx.siteData.title }],
@@ -37,8 +42,8 @@ export default defineConfig({
       ['meta', { property: 'og:description', content: ctx.description }],
       ['meta', { property: 'og:url', content: `${origin}${base}${path}` }],
       ['meta', { property: 'og:image', content: `${origin}${base}${card.file}` }],
-      ['meta', { property: 'og:image:width', content: String(card.width) }],
-      ['meta', { property: 'og:image:height', content: String(card.height) }],
+      ['meta', { property: 'og:image:width', content: String(cardSize.width) }],
+      ['meta', { property: 'og:image:height', content: String(cardSize.height) }],
       ['meta', { property: 'og:image:alt', content: card.alt }],
       ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ]

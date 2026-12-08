@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   リンクを貼ったときに出すカード画像（1200×630）の型紙。render.mjs が開いて撮る。
-  ブラウザで直接見るときは card.html?shot=post-effects のように、比較画像のスラッグを付けて開く。
+  ブラウザで直接見るときは card.html?title=PostEffects&off=/home/post-effects-off.webp&on=/home/post-effects-on.webp
+  のように、見出しと、docs/public からの比較画像のパスを付けて開く。
 -->
 <html lang="ja">
   <head>
@@ -124,7 +125,7 @@
   <body>
     <div class="card">
       <header class="header">
-        <h1 class="title">CRC3D3 Plugins</h1>
+        <h1 class="title"></h1>
         <div class="author">
           <img class="author-icon" src="../../docs/public/twitter_icon.png" alt="" />
           @kidonaru
@@ -139,10 +140,12 @@
       </div>
     </div>
     <script>
-      const shot = new URLSearchParams(location.search).get('shot')
-      if (!shot) throw new Error('URL に ?shot=<比較画像のスラッグ>（例 post-effects）を付けて開いてください')
-      document.querySelector('.shot-off').src = `../../docs/public/home/${shot}-off.webp`
-      document.querySelector('.shot-on').src = `../../docs/public/home/${shot}-on.webp`
+      const params = new URLSearchParams(location.search)
+      const [title, off, on] = ['title', 'off', 'on'].map((name) => params.get(name))
+      if (!title || !off || !on) throw new Error('URL に ?title=<見出し>&off=<オフの画像>&on=<オンの画像> を付けて開いてください')
+      document.querySelector('.title').textContent = title
+      document.querySelector('.shot-off').src = `../../docs/public${off}`
+      document.querySelector('.shot-on').src = `../../docs/public${on}`
     </script>
   </body>
 </html>

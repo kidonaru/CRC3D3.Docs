@@ -31,6 +31,9 @@ export const releaseDate = (plugin: PluginEntry) => plugin.release.date.replaceA
 /** プラグインの正式名（例 `AdvWindowCustom`）を返す */
 export const pluginName = (plugin: PluginEntry) => plugin.nameParts.join('')
 
+/** リンクを貼ったときに出すプラグインのカード画像。docs/public からの相対パス */
+export const pluginCardFile = (plugin: PluginEntry) => `card/${plugin.link.split('/').at(-1)}.jpg`
+
 /** プラグインの一覧。この並び順のままサイドバーとトップページに出る */
 export const plugins: readonly PluginEntry[] = [
   {
