@@ -1,5 +1,5 @@
 export type PluginEntry = {
-  /** 開閉キーの文字（Alt と一緒に押す 1 文字） */
+  /** 初期設定の操作キー */
   key: string
   /** 名前を改行してよい位置で分けたもの。つなげると正式名になる */
   nameParts: string[]
@@ -14,13 +14,13 @@ export type PluginEntry = {
   }
   /** トップページに出す 1 行の説明 */
   what: string
-  /** トップページのオフ／オン比較画像 */
+  /** トップページと専用ページの画像 */
   shot: {
-    /** プラグインがオフの画像。base を含まないサイト内パス */
-    off: string
+    /** 比較するときだけオフの画像を指定する */
+    off?: string
     /** プラグインがオンの画像。base を含まないサイト内パス */
     on: string
-    /** 2 枚の違いを伝える代替テキスト */
+    /** 画像の代替テキスト */
     alt: string
   }
 }
@@ -37,7 +37,7 @@ export const pluginCardFile = (plugin: PluginEntry) => `card/${plugin.link.split
 /** プラグインの一覧。この並び順のままサイドバーとトップページに出る */
 export const plugins: readonly PluginEntry[] = [
   {
-    key: 'P',
+    key: 'Alt+P',
     nameParts: ['Post', 'Effects'],
     link: '/plugins/post-effects',
     release: { version: 'v0.4.1', date: '2026-12-08' },
@@ -49,7 +49,7 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'F',
+    key: 'Alt+F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
     release: { version: 'v0.2.0', date: '2026-12-06' },
@@ -61,7 +61,7 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'O',
+    key: 'Alt+O',
     nameParts: ['Perf', 'Tweaks'],
     link: '/plugins/perf-tweaks',
     release: { version: 'v0.1.0', date: '2026-12-08' },
@@ -73,7 +73,7 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'T',
+    key: 'Alt+T',
     nameParts: ['First', 'Person'],
     link: '/plugins/first-person',
     release: { version: 'v0.1.1', date: '2026-12-05' },
@@ -85,7 +85,7 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'N',
+    key: 'Alt+N',
     nameParts: ['AdvWindow', 'Custom'],
     link: '/plugins/adv-window-custom',
     release: { version: 'v0.1.0', date: '2026-12-03' },
@@ -97,7 +97,7 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'M',
+    key: 'Alt+M',
     nameParts: ['MToon', 'Maid'],
     link: '/plugins/mtoon-maid',
     release: { version: 'v0.1.0', date: '2026-12-03' },
@@ -106,6 +106,17 @@ export const plugins: readonly PluginEntry[] = [
       off: '/home/mtoon-maid-off.webp',
       on: '/home/mtoon-maid-on.webp',
       alt: '同じキャラのバストアップ。オンでは MToon の陰影と輪郭線になり、瞳に影とハイライトが重なる',
+    },
+  },
+  {
+    key: 'Space',
+    nameParts: ['Field', 'Jump'],
+    link: '/plugins/field-jump',
+    release: { version: 'v0.7.0', date: '2026-12-12' },
+    what: '段差や障害物を飛び越える。同行中のメイドも自動でジャンプする',
+    shot: {
+      on: '/home/field-jump.webp',
+      alt: '観覧車を背に、メイドが片膝を上げてジャンプする様子を横から見たゲーム画面',
     },
   },
 ]

@@ -15,7 +15,7 @@ const siteCard = {
 const cardFor = (path: string) => {
   const plugin = plugins.find((entry) => entry.link === `/${path}`)
   if (!plugin) return siteCard
-  return { file: pluginCardFile(plugin), alt: `プラグイン名 ${pluginName(plugin)} と、オフとオンの比較。${plugin.shot.alt}` }
+  return { file: pluginCardFile(plugin), alt: `${pluginName(plugin)}。${plugin.shot.off ? 'オフとオンの比較。' : ''}${plugin.shot.alt}` }
 }
 
 const pluginLinks = plugins.map((plugin) => ({ text: pluginName(plugin), link: plugin.link }))

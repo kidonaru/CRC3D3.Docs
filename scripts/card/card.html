@@ -2,7 +2,7 @@
 <!--
   リンクを貼ったときに出すカード画像（1200×630）の型紙。render.mjs が開いて撮る。
   ブラウザで直接見るときは card.html?title=PostEffects&off=/home/post-effects-off.webp&on=/home/post-effects-on.webp
-  のように、見出しと、docs/public からの比較画像のパスを付けて開く。
+  のように、見出しと、docs/public からの画像のパスを付けて開く。比較しない場合は off を省く。
 -->
 <html lang="ja">
   <head>
@@ -142,9 +142,13 @@
     <script>
       const params = new URLSearchParams(location.search)
       const [title, off, on] = ['title', 'off', 'on'].map((name) => params.get(name))
-      if (!title || !off || !on) throw new Error('URL に ?title=<見出し>&off=<オフの画像>&on=<オンの画像> を付けて開いてください')
+      if (!title || !on) throw new Error('URL に ?title=<見出し>&on=<画像> を付けて開いてください')
       document.querySelector('.title').textContent = title
-      document.querySelector('.shot-off').src = `../../docs/public${off}`
+      if (off) {
+        document.querySelector('.shot-off').src = `../../docs/public${off}`
+      } else {
+        document.querySelectorAll('.shot-off, .tag, .divider').forEach((el) => el.remove())
+      }
       document.querySelector('.shot-on').src = `../../docs/public${on}`
     </script>
   </body>

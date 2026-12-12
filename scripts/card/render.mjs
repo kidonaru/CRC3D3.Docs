@@ -21,7 +21,7 @@ const cards = [
 const render = async (browser, card) => {
   const template = new URL('card.html', import.meta.url)
   template.searchParams.set('title', card.title)
-  template.searchParams.set('off', card.shot.off)
+  if (card.shot.off) template.searchParams.set('off', card.shot.off)
   template.searchParams.set('on', card.shot.on)
   const output = fileURLToPath(new URL(`../../docs/public/${card.file}`, import.meta.url))
 

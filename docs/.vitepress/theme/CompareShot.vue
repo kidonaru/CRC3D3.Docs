@@ -2,15 +2,14 @@
 import { ref } from 'vue'
 
 /**
- * 同じ場面のオフ／オンの画像を重ね、境界を左右に動かして見比べる部品。
+ * オフの画像を指定すると境界を左右に動かして比較できる。
  * 画像は 16:9（1600×900）を前提に枠を作る。色と書体はサイト共通の `--crc-` 変数（tokens.css）を使う。
  */
 const props = defineProps<{
   /** プラグインがオフの画像の URL（base 適用済み） */
-  off: string
+  off?: string
   /** プラグインがオンの画像の URL（base 適用済み） */
   on: string
-  /** 2 枚の違いを伝える代替テキスト。オンの画像に付ける */
   alt: string
   /** 境界の操作を読み上げるときのプラグイン名 */
   label: string
@@ -21,7 +20,7 @@ const props = defineProps<{
 const pos = ref(50)
 
 // 揺らす演出を操作が始まっても続ける案は採らない。animation の値はインラインの --pos より優先され、境界が指から離れる
-const hinting = ref(props.eager)
+const hinting = ref(props.eager && !!props.off)
 
 const arrowStep = 5
 const arrowDirection: Record<string, number> = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }
@@ -48,30 +47,32 @@ function onKeydown(event: KeyboardEvent) {
       :loading="eager ? undefined : 'lazy'"
       :decoding="eager ? undefined : 'async'"
     />
-    <img
-      class="shot shot-off"
-      :src="off"
-      alt=""
-      width="1600"
-      height="900"
-      draggable="false"
-      :loading="eager ? undefined : 'lazy'"
-      :decoding="eager ? undefined : 'async'"
-    />
-    <span class="tag tag-off" aria-hidden="true">オフ</span>
-    <span class="tag tag-on" aria-hidden="true">オン</span>
-    <span class="divider" aria-hidden="true"><span class="grip"></span></span>
-    <input
-      v-model.number="pos"
-      class="range"
-      type="range"
-      min="0"
-      max="100"
-      step="0.1"
-      :aria-label="`${label} のオフとオンの境界`"
-      @pointerdown="hinting = false"
-      @keydown="onKeydown"
-    />
+    <template v-if="off">
+      <img
+        class="shot shot-off"
+        :src="off"
+        alt=""
+        width="1600"
+        height="900"
+        draggable="false"
+        :loading="eager ? undefined : 'lazy'"
+        :decoding="eager ? undefined : 'async'"
+      />
+      <span class="tag tag-off" aria-hidden="true">オフ</span>
+      <span class="tag tag-on" aria-hidden="true">オン</span>
+      <span class="divider" aria-hidden="true"><span class="grip"></span></span>
+      <input
+        v-model.number="pos"
+        class="range"
+        type="range"
+        min="0"
+        max="100"
+        step="0.1"
+        :aria-label="`${label} のオフとオンの境界`"
+        @pointerdown="hinting = false"
+        @keydown="onKeydown"
+      />
+    </template>
   </div>
 </template>
 
