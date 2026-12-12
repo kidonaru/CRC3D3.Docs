@@ -5,7 +5,7 @@ import { pluginForPage, pluginName } from '../plugins'
 import CompareShot from './CompareShot.vue'
 
 /**
- * 今のページに対応するプラグインのオフ／オン比較を出す部品。Markdown に `<PluginCompare />` と書いて使う。
+ * 今のページに対応するプラグインの画像を表示する部品。Markdown に `<PluginCompare />` と書いて使う。
  * 対応するプラグインが `plugins.ts` に無いページに置くと例外を投げ、ビルドを失敗させる。
  */
 const { page } = useData()
@@ -16,13 +16,13 @@ const plugin = computed(() => pluginForPage(page.value.relativePath, 'PluginComp
 <template>
   <figure class="plugin-compare">
     <CompareShot
-      :off="withBase(plugin.shot.off)"
+      :off="plugin.shot.off && withBase(plugin.shot.off)"
       :on="withBase(plugin.shot.on)"
       :alt="plugin.shot.alt"
       :label="pluginName(plugin)"
       eager
     />
-    <figcaption class="caption">境界を左右に動かすと、オフとオンを見比べられます。</figcaption>
+    <figcaption v-if="plugin.shot.off" class="caption">境界を左右に動かすと、オフとオンを見比べられます。</figcaption>
   </figure>
 </template>
 

@@ -14,13 +14,13 @@ export type PluginEntry = {
   }
   /** トップページに出す 1 行の説明 */
   what: string
-  /** トップページのオフ／オン比較画像 */
+  /** トップページと専用ページの画像 */
   shot: {
-    /** プラグインがオフの画像。base を含まないサイト内パス */
-    off: string
+    /** 比較するときだけオフの画像を指定する */
+    off?: string
     /** プラグインがオンの画像。base を含まないサイト内パス */
     on: string
-    /** 2 枚の違いを伝える代替テキスト */
+    /** 画像の代替テキスト */
     alt: string
   }
 }
@@ -112,12 +112,11 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Space',
     nameParts: ['Field', 'Jump'],
     link: '/plugins/field-jump',
-    release: { version: 'v0.6.2', date: '2026-12-12' },
+    release: { version: 'v0.7.0', date: '2026-12-12' },
     what: '段差や障害物を飛び越える。同行中のメイドも自動でジャンプする',
     shot: {
-      off: '/home/field-jump-off.svg',
-      on: '/home/field-jump-on.svg',
-      alt: '段差を横から見た模式図。オフでは段差の手前で止まり、オンでは弧を描いて段差の上に着地する',
+      on: '/home/field-jump.webp',
+      alt: '観覧車を背に、メイドが片膝を上げてジャンプする様子を横から見たゲーム画面',
     },
   },
 ]

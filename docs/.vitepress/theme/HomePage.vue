@@ -59,14 +59,14 @@ const author = {
           </a>
         </div>
         <p class="lead">
-          <a class="text-link" :href="officialSite" target="_blank" rel="noopener">カスタムロマンスシティ3D3</a> 向けの、BepInEx 5 で動く {{ plugins.length }} つのプラグインです。画像の境界を左右に動かすと、オフとオンを見比べられます。
+          <a class="text-link" :href="officialSite" target="_blank" rel="noopener">カスタムロマンスシティ3D3</a> 向けの、BepInEx 5 で動く {{ plugins.length }} つのプラグインです。比較画像の境界を左右に動かすと、オフとオンを見比べられます。
         </p>
         <a class="setup-link" href="#setup">導入の手順へ</a>
 
         <ul class="plugin-list" aria-label="プラグイン">
           <li v-for="(plugin, i) in plugins" :key="plugin.link" class="plugin">
             <CompareShot
-              :off="withBase(plugin.shot.off)"
+              :off="plugin.shot.off && withBase(plugin.shot.off)"
               :on="withBase(plugin.shot.on)"
               :alt="plugin.shot.alt"
               :label="pluginName(plugin)"
