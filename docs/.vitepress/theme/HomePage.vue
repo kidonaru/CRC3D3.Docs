@@ -18,15 +18,15 @@ const steps: SetupStep[] = [
     link: '/guide/bepinex',
   },
   {
-    title: 'プラグインを入れる',
-    body: 'ゲームを終了し、配布用の zip をゲームフォルダに展開します。',
+    title: 'プラグインを展開する',
+    body: '使いたいプラグインの zip を、ゲームを終了した状態でゲームフォルダに展開します。',
     linkText: 'プラグインの導入・更新・削除',
     link: '/guide/install-plugin',
   },
   {
-    title: '動作を確かめる',
-    body: 'ゲームを起動し、一覧のキーで設定ウィンドウを開きます。FieldJump の場合は、フィールドで Space を押してジャンプできるか確かめます。',
-    linkText: 'うまく動かないとき',
+    title: 'キーで開く',
+    body: 'ゲームを起動し、Alt とプラグインのキーを押します。設定ウィンドウが開けば導入できています。',
+    linkText: '開かないとき',
     link: '/guide/troubleshooting',
   },
 ]
@@ -64,7 +64,7 @@ const author = {
         <a class="setup-link" href="#setup">導入の手順へ</a>
 
         <ul class="plugin-list" aria-label="プラグイン">
-          <li v-for="(plugin, i) in plugins" :key="plugin.link" class="plugin">
+          <li v-for="(plugin, i) in plugins" :key="plugin.key" class="plugin">
             <CompareShot
               :off="withBase(plugin.shot.off)"
               :on="withBase(plugin.shot.on)"
@@ -77,7 +77,7 @@ const author = {
                 <h2 class="plugin-name">
                   <a class="plugin-link" :href="withBase(plugin.link)"><span v-for="part in plugin.nameParts" :key="part" class="plugin-name-part">{{ part }}</span></a>
                 </h2>
-                <span class="key-tag"><span class="visually-hidden">操作キー </span>{{ plugin.key }}</span>
+                <span class="key-tag"><span class="visually-hidden">開閉キー </span>Alt+{{ plugin.key }}</span>
               </div>
               <p class="plugin-what">{{ plugin.what }}</p>
               <p class="plugin-release" :class="{ 'plugin-release--new': recentlyReleased.has(plugin) }">{{ plugin.release.version }}・{{ releaseDate(plugin) }} 更新</p>
