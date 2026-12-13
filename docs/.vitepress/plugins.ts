@@ -112,11 +112,11 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Space',
     nameParts: ['Field', 'Jump'],
     link: '/plugins/field-jump',
-    release: { version: 'v0.7.0', date: '2026-12-12' },
+    release: { version: 'v0.8.0', date: '2026-12-13' },
     what: '段差や障害物を飛び越える。同行中のメイドも自動でジャンプする',
     shot: {
       on: '/home/field-jump.webp',
-      alt: '観覧車を背に、メイドが片膝を上げてジャンプする様子を横から見たゲーム画面',
+      alt: '観覧車を背に、メイドが脚を前後に伸ばしてジャンプする様子を横から見たゲーム画面',
     },
   },
 ]
