@@ -100,7 +100,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+M',
     nameParts: ['MToon', 'Maid'],
     link: '/plugins/mtoon-maid',
-    release: { version: 'v0.1.0', date: '2026-12-03' },
+    release: { version: 'v0.2.0', date: '2026-12-14' },
     what: 'キャラのシェーダーを MToon にして、影・リム・輪郭線を調整する',
     shot: {
       off: '/home/mtoon-maid-off.webp',
