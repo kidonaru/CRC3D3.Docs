@@ -13,5 +13,5 @@ const plugin = computed(() => pluginForPage(page.value.relativePath, 'PluginRele
 </script>
 
 <template>
-  <span>{{ plugin.release.version }}（{{ releaseDate(plugin) }}）</span>
+  <span>{{ plugin.release.version }}<template v-if="plugin.release.date">（{{ releaseDate(plugin) }}）</template></span>
 </template>

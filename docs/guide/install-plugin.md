@@ -17,7 +17,7 @@ zip は、ゲームフォルダへ展開すると正しい場所に収まる形�
     └── （プラグインによってはフォルダが続く）
 ```
 
-- `<プラグイン名>` は、MToonMaid と PostEffects では `MToonMaid.Plugin`・`PostEffects.Plugin` です
+- MToonMaid、PostEffects、ModItemExplorer では、`<プラグイン名>` の末尾に `.Plugin` が付きます
 - zip の直下にある `README.md` などの説明ファイルも一緒に展開されます。そのままでも消しても、動作に影響しません
 
 ::: tip 確かめ方
@@ -33,6 +33,10 @@ MToonMaid と PostEffects は、プリセットを同梱しています。同梱
 :::
 
 ## 削除する
+
+::: warning ModItemExplorer の配置を残すには
+ModItemExplorer はプラグインのフォルダ内に設定やプリセットを保存します。削除する前に [Config フォルダ](/plugins/mod-item-explorer#設定と保存先) を別の場所にコピーしてください。
+:::
 
 ゲームを終了してから、`BepInEx\plugins\CRC3D3.<プラグイン名>\` のフォルダを消します。
 

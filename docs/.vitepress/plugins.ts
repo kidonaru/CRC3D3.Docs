@@ -10,7 +10,7 @@ export type PluginEntry = {
     /** タグ名（例 `v0.3.0`） */
     version: string
     /** 公開日（日本時間、`YYYY-MM-DD`） */
-    date: string
+    date?: string
   }
   /** トップページに出す 1 行の説明 */
   what: string
@@ -26,7 +26,7 @@ export type PluginEntry = {
 }
 
 /** 公開日を `2026/12/05` の形で返す */
-export const releaseDate = (plugin: PluginEntry) => plugin.release.date.replaceAll('-', '/')
+export const releaseDate = (plugin: PluginEntry) => plugin.release.date?.replaceAll('-', '/') ?? ''
 
 /** プラグインの正式名（例 `AdvWindowCustom`）を返す */
 export const pluginName = (plugin: PluginEntry) => plugin.nameParts.join('')
@@ -117,6 +117,17 @@ export const plugins: readonly PluginEntry[] = [
     shot: {
       on: '/home/field-jump.webp',
       alt: '観覧車を背に、メイドが脚を前後に伸ばしてジャンプする様子を横から見たゲーム画面',
+    },
+  },
+  {
+    key: 'Alt+I',
+    nameParts: ['Mod', 'Item', 'Explorer'],
+    link: '/plugins/mod-item-explorer',
+    release: { version: 'v0.1.0' },
+    what: 'フィールドに小道具や背景を置き、配置をプリセットに保存する',
+    shot: {
+      on: '/home/mod-item-explorer.webp',
+      alt: 'ホテルの前に置いたハロウィンの撮影ブースと人形。左に公式や Mod などのカテゴリ、右に配置したモデルの親子関係と位置や回転の設定',
     },
   },
 ]

@@ -35,7 +35,9 @@ const steps: SetupStep[] = [
 const highlightedReleaseCount = 3
 
 const recentlyReleased = new Set(
-  [...plugins].sort((a, b) => b.release.date.localeCompare(a.release.date)).slice(0, highlightedReleaseCount),
+  plugins.filter((plugin) => plugin.release.date)
+    .sort((a, b) => releaseDate(b).localeCompare(releaseDate(a)))
+    .slice(0, highlightedReleaseCount),
 )
 
 const officialSite = 'https://crc3d3.jp/index.html'
@@ -80,7 +82,7 @@ const author = {
                 <span class="key-tag"><span class="visually-hidden">操作キー </span>{{ plugin.key }}</span>
               </div>
               <p class="plugin-what">{{ plugin.what }}</p>
-              <p class="plugin-release" :class="{ 'plugin-release--new': recentlyReleased.has(plugin) }">{{ plugin.release.version }}・{{ releaseDate(plugin) }} 更新</p>
+              <p class="plugin-release" :class="{ 'plugin-release--new': recentlyReleased.has(plugin) }">{{ plugin.release.version }}<template v-if="plugin.release.date">・{{ releaseDate(plugin) }} 更新</template></p>
             </div>
           </li>
         </ul>
