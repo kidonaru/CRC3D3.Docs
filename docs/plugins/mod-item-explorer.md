@@ -28,7 +28,6 @@ NPR シェーダーを使う Mod を表示するには、次の手順でシェ�
 2. [COM3D2.ShaderServant 1.5](https://github.com/krypto5863/COM3D2.ShaderServant/releases/tag/1.5) の **Assets** から `ShaderServant-COM3D2.5-1.5.zip` をダウンロードします。
 3. `CRC 3D 3.exe` と同じ場所に `ShaderServantPacks` フォルダがなければ作ります。
 4. zip の `ShaderServantPacks` フォルダから **`nprshaders` だけ**を取り出し、ゲーム側の `ShaderServantPacks` フォルダにコピーします。
-5. ゲームを起動し、`ShaderServantPacks\ShaderReport.txt` に `NPRToon` を含むシェーダー名があることを確認します。
 
 ## 小道具を置く
 
