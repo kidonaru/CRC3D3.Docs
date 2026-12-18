@@ -9,7 +9,7 @@
 | 開閉キー | `Alt+I` |
 | 最新版 | <PluginRelease /> |
 | ダウンロード | [Releases](https://github.com/kidonaru/CRC3D3.ModItemExplorer.Plugin/releases) |
-| 設定ファイル | `BepInEx\plugins\CRC3D3.ModItemExplorer.Plugin\Config\ModItemExplorer.xml` |
+| 設定ファイル | `BepInEx\config\ModItemExplorer.xml` |
 
 ## 導入
 
@@ -163,15 +163,16 @@ DLC を追加したら、**設定** → **アイテム更新** で一覧を読�
 
 一覧を読み直すには **アイテム更新**、キャッシュを捨てて作り直すには **キャッシュを再構築** を押します。
 
-設定と配置データの保存先は `BepInEx\plugins\CRC3D3.ModItemExplorer.Plugin\Config\` です。[更新・削除](/guide/install-plugin)の前に、このフォルダをバックアップしてください。
+設定と配置データの保存先は `BepInEx\config\` です。[更新](/guide/install-plugin)ではそのまま引き継がれます。
 
 | ファイル・フォルダ | 内容 |
 | --- | --- |
 | `ModItemExplorer.xml` | 設定とキー割り当て（`Alt+I`、ギズモの `Z`・`X`・`C`）。開閉キーを変えるにはゲームを終了し、`PluginToggle` の `value` を変更します。 |
 | `ModItemExplorer_History.xml` | アイテムの履歴 |
-| `ModItemExplorer_MenuCache.dat` | `.menu` のキャッシュ |
 | `ModItemExplorer\ModelPresets\` | 配置のプリセット |
 | `ModItemExplorer\ModelTemplates\` | 親子モデルのテンプレート。登録を外すには対象の XML を別のフォルダに移し、ゲームを再起動します。 |
+
+`.menu` の一覧のキャッシュとサムネイルは `BepInEx\cache\ModItemExplorer\` に保存します。消してもかまいません。一覧のキャッシュは次の起動で、サムネイルはそのモデルを次に仮配置したときに作り直します。
 
 ## 制限事項・既知の動作
 
