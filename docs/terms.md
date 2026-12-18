@@ -17,6 +17,7 @@
 | プラグイン | リポジトリ |
 |---|---|
 | AdvWindowCustom | [kidonaru/CRC3D3.AdvWindowCustom](https://github.com/kidonaru/CRC3D3.AdvWindowCustom) |
+| FieldJump | [kidonaru/CRC3D3.FieldJump](https://github.com/kidonaru/CRC3D3.FieldJump) |
 | FieldTweaks | [kidonaru/CRC3D3.FieldTweaks](https://github.com/kidonaru/CRC3D3.FieldTweaks) |
 | FirstPerson | [kidonaru/CRC3D3.FirstPerson](https://github.com/kidonaru/CRC3D3.FirstPerson) |
 | PerfTweaks | [kidonaru/CRC3D3.PerfTweaks](https://github.com/kidonaru/CRC3D3.PerfTweaks) |

@@ -52,8 +52,8 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
-    release: { version: 'v0.2.0', date: '2026-12-06' },
-    what: 'フィールドの空・雲・星・海を描き直し、地面と影の見た目を整える',
+    release: { version: 'v0.3.0', date: '2026-12-18' },
+    what: '空や海、地面の見た目を調整する。屋外の見えない壁を通り抜ける',
     shot: {
       off: '/home/field-tweaks-off.webp',
       on: '/home/field-tweaks-on.webp',
@@ -109,11 +109,11 @@ export const plugins: readonly PluginEntry[] = [
     },
   },
   {
-    key: 'Space',
+    key: 'Space / B',
     nameParts: ['Field', 'Jump'],
     link: '/plugins/field-jump',
-    release: { version: 'v0.8.0', date: '2026-12-13' },
-    what: '段差や障害物を飛び越える。同行中のメイドも自動でジャンプする',
+    release: { version: 'v0.9.0', date: '2026-12-18' },
+    what: '段差をジャンプで越える。電動キックボードで同行メイドと二人乗りする',
     shot: {
       on: '/home/field-jump.webp',
       alt: '観覧車を背に、メイドが脚を前後に伸ばしてジャンプする様子を横から見たゲーム画面',
@@ -123,7 +123,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+I',
     nameParts: ['Mod', 'Item', 'Explorer'],
     link: '/plugins/mod-item-explorer',
-    release: { version: 'v0.1.0' },
+    release: { version: 'v0.1.0', date: '2026-12-18' },
     what: 'フィールドに小道具や背景を置き、配置をプリセットに保存する',
     shot: {
       on: '/home/mod-item-explorer.webp',

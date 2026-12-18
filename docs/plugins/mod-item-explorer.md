@@ -15,7 +15,7 @@
 
 1. [BepInEx の導入](/guide/bepinex)を済ませ、ゲームを終了します。
 2. [最新版の Releases](https://github.com/kidonaru/CRC3D3.ModItemExplorer.Plugin/releases/latest) の **Assets** から `CRC3D3.ModItemExplorer.Plugin-v<版>.zip` をダウンロードします。
-3. zip の中身を `CRC 3D 3.exe` があるゲームフォルダに展開します。
+3. zip の中身を `CRC 3D 3.exe` があるゲームフォルダに展開します。`BepInEx\plugins` の下に、本体の `CRC3D3.ModItemExplorer.Plugin` と外部シェーダー用の `CRC3D3.ShaderServant` が並びます。
 4. ゲームを起動し、セーブを読み込みます。フィールドで `Alt+I` を押すと、アイテムの一覧が開きます。
 
 初回は一覧とキャッシュを作るため、表示に時間がかかります。読み込み中もゲームを操作できます。2 回目からはキャッシュを使うため早く開きます。
