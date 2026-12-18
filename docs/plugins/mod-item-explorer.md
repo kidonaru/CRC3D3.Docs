@@ -22,7 +22,7 @@
 
 ### NPR シェーダーを使う場合
 
-NPR シェーダーを使う Mod を表示するには、次の手順でシェーダーパックを追加します。CRC 3D 3 用のプラグインは ModItemExplorer に同梱されているため、配布 zip 内の `COM3D2.ShaderServant.dll` はコピーしません。
+NPR シェーダーを使う Mod を表示するには、次の手順でシェーダーパックを追加します。
 
 1. ゲームを終了します。
 2. [COM3D2.ShaderServant 1.5](https://github.com/krypto5863/COM3D2.ShaderServant/releases/tag/1.5) の **Assets** から `ShaderServant-COM3D2.5-1.5.zip` をダウンロードします。
