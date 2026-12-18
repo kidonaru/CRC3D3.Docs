@@ -20,6 +20,16 @@
 
 初回は一覧とキャッシュを作るため、表示に時間がかかります。読み込み中もゲームを操作できます。2 回目からはキャッシュを使うため早く開きます。
 
+### NPR シェーダーを使う場合
+
+NPR シェーダーを使う Mod を表示するには、次の手順でシェーダーパックを追加します。CRC 3D 3 用のプラグインは ModItemExplorer に同梱されているため、配布 zip 内の `COM3D2.ShaderServant.dll` はコピーしません。
+
+1. ゲームを終了します。
+2. [COM3D2.ShaderServant 1.5](https://github.com/krypto5863/COM3D2.ShaderServant/releases/tag/1.5) の **Assets** から `ShaderServant-COM3D2.5-1.5.zip` をダウンロードします。
+3. `CRC 3D 3.exe` と同じ場所に `ShaderServantPacks` フォルダがなければ作ります。
+4. zip の `ShaderServantPacks` フォルダから **`nprshaders` だけ**を取り出し、ゲーム側の `ShaderServantPacks` フォルダにコピーします。
+5. ゲームを起動し、`ShaderServantPacks\ShaderReport.txt` に `NPRToon` を含むシェーダー名があることを確認します。
+
 ## 小道具を置く
 
 CRC 3D 3 の小道具は、Mod や COM3D2.5 がなくても使えます。
@@ -129,7 +139,7 @@ CRC 3D 3 の小道具は、Mod や COM3D2.5 がなくても使えます。
 
 小道具や背景は `.nei` があるフォルダに登録名で表示されます。プリセットを復元する際にも `.asset_bg` と `.nei` の両方が必要です。色とメインテクスチャを CRC のシェーダーで描くため、独自の発光や反射は元の見た目と異なる場合があります。
 
-zip には外部シェーダー用の CRC3D3.ShaderServant が同梱されています。`CRC 3D 3.exe` と同じ場所の `ShaderServantPacks` フォルダにシェーダーのパックを置くと、生成時にそのシェーダーを使います。パックは同梱していません。該当するマテリアルがない場合は CRC のシェーダーを使います。
+NPR シェーダーを使う Mod には、[シェーダーパックを追加](#npr-シェーダーを使う場合)できます。パックに該当するマテリアルがない場合は CRC のシェーダーを使います。
 
 衣装はモデルとして置けますが、メイドの着せ替えはできません。セットや色替えなど `additem` のない `.menu` と、`category` が編集できる部位でない `.menu` は一覧に出ません。COM3D2 本体のテクスチャを参照する Mod は、その部分のテクスチャが表示されずログに警告が出ます。
 
