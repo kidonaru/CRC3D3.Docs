@@ -64,7 +64,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+O',
     nameParts: ['Perf', 'Tweaks'],
     link: '/plugins/perf-tweaks',
-    release: { version: 'v0.1.0', date: '2026-12-08' },
+    release: { version: 'v0.1.1', date: '2026-12-19' },
     what: '見えていない物や遠くの小さな物の処理を減らして、フィールドを軽くする',
     shot: {
       off: '/home/perf-tweaks-off.webp',
@@ -76,7 +76,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+T',
     nameParts: ['First', 'Person'],
     link: '/plugins/first-person',
-    release: { version: 'v0.1.1', date: '2026-12-05' },
+    release: { version: 'v0.1.2', date: '2026-12-19' },
     what: 'ADV とフィールドを、主人公の目線で見る',
     shot: {
       off: '/home/first-person-off.webp',
