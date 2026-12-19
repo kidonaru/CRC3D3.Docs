@@ -123,7 +123,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+I',
     nameParts: ['Mod', 'Item', 'Explorer'],
     link: '/plugins/mod-item-explorer',
-    release: { version: 'v0.1.0', date: '2026-12-18' },
+    release: { version: 'v0.1.1', date: '2026-12-19' },
     what: 'フィールドに小道具や背景を置き、配置をプリセットに保存する',
     shot: {
       on: '/home/mod-item-explorer.webp',
