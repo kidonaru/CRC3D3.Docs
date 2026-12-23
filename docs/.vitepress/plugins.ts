@@ -40,7 +40,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+P',
     nameParts: ['Post', 'Effects'],
     link: '/plugins/post-effects',
-    release: { version: 'v0.4.2', date: '2026-12-14' },
+    release: { version: 'v0.5.0', date: '2026-12-23' },
     what: '40 種類以上のポストエフェクトを掛け、プリセットに保存する',
     shot: {
       off: '/home/post-effects-off.webp',
