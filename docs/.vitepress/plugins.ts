@@ -52,7 +52,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Alt+F',
     nameParts: ['Field', 'Tweaks'],
     link: '/plugins/field-tweaks',
-    release: { version: 'v0.3.0', date: '2026-12-18' },
+    release: { version: 'v0.4.0', date: '2026-12-26' },
     what: '空や海、地面の見た目を調整する。屋外の見えない壁を通り抜ける',
     shot: {
       off: '/home/field-tweaks-off.webp',
@@ -112,7 +112,7 @@ export const plugins: readonly PluginEntry[] = [
     key: 'Space / B',
     nameParts: ['Field', 'Jump'],
     link: '/plugins/field-jump',
-    release: { version: 'v0.9.0', date: '2026-12-18' },
+    release: { version: 'v0.10.0', date: '2026-12-26' },
     what: '段差をジャンプで越える。電動キックボードで同行メイドと二人乗りする',
     shot: {
       on: '/home/field-jump.webp',
